@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The interface-definition model, codec, sampler, artifact projection, contract projection,
+         proposal reader, and host-neutral sanitisation floor — values in, values out, Fable-clean
+         on both the encode and the decode path. The source emitters and stability diff classifier
+         ship separately as Fuaran.Core.Idl.Codegen. -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Fuaran.Core.Idl</PackageId>
+    <Description>Fuaran.Core.Idl — the interface-definition model: a typed description of a domain's node vocabulary (kinds, unions, enums, records, four-way optionality, a declarable node envelope, hosted slots), the schema-driven canonical encoder/decoder derived from it, a deterministic adversarial sampler over a vocabulary, the canonical `idl.json` artifact projection, and the host-neutral sanitisation floor. Fable-clean on both the encode and the decode path. The source emitters (F#, TypeScript, JSON Schema), the codegen trust boundary and the stability diff classifier ship separately as Fuaran.Core.Idl.Codegen. The engine only; a vocabulary is DATA a domain declares and owns in its own repo. FSharp.Core + Fuaran.Core.Wire + Fuaran.Core.Function only.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Idl.fs" />
+    <Compile Include="HostedFormat.fs" />
+    <Compile Include="ScalarText.fs" />
+    <Compile Include="TypeParams.fs" />
+    <Compile Include="SourceLit.fs" />
+    <Compile Include="TransparentUnion.fs" />
+    <Compile Include="IdlLookup.fs" />
+    <Compile Include="Instantiations.fs" />
+    <Compile Include="WireForm.fs" />
+    <Compile Include="Encode.fs" />
+    <Compile Include="FloatToken.fs" />
+    <Compile Include="Decode.fs" />
+    <Compile Include="Contract.fs" />
+    <Compile Include="Nesting.fs" />
+    <Compile Include="Declare.fs" />
+    <Compile Include="Sanitize.fs" />
+    <Compile Include="Sample.fs" />
+    <Compile Include="Artifact.fs" />
+    <Compile Include="ContractProjection.fs" />
+    <Compile Include="Proposal.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The declaration lookups (IdlLookup) are shared with Fuaran.Core.Idl.Codegen via NoInlining
+         wrappers in Lookup.fs, enforced by CrossAssemblyInliningTests. -->
+    <InternalsVisibleTo Include="Fuaran.Core.Idl.Codegen" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FSharp.Core" />
+    <PackageReference Include="Fuaran.Core.Wire" />
+    <PackageReference Include="Fuaran.Core.Function" />
+  </ItemGroup>
+</Project>

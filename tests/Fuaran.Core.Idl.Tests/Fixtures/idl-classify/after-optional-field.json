@@ -1,0 +1,97 @@
+{
+  "defaults": [],
+  "enums": [
+    {
+      "cases": [
+        "Plain",
+        "Loud"
+      ],
+      "name": "Loudness"
+    }
+  ],
+  "harden": {
+    "gatedKind": "",
+    "placeholderField": "",
+    "placeholderKind": "",
+    "textLiteralCase": "",
+    "textLiteralField": "",
+    "transparentUnions": [],
+    "valueLiteralCase": "",
+    "valueLiteralField": ""
+  },
+  "kinds": [
+    {
+      "category": "display",
+      "fields": [
+        {
+          "name": "body",
+          "optionality": {
+            "$type": "required"
+          },
+          "type": {
+            "$type": "str"
+          }
+        },
+        {
+          "name": "loudness",
+          "optionality": {
+            "$type": "optional"
+          },
+          "type": {
+            "$type": "enum",
+            "name": "Loudness"
+          }
+        },
+        {
+          "name": "caption",
+          "optionality": {
+            "$type": "optional"
+          },
+          "type": {
+            "$type": "str"
+          }
+        }
+      ],
+      "tag": "Note"
+    }
+  ],
+  "nodeFields": [],
+  "records": [],
+  "unions": [
+    {
+      "cases": [
+        {
+          "fields": [
+            {
+              "name": "text",
+              "optionality": {
+                "$type": "required"
+              },
+              "type": {
+                "$type": "str"
+              }
+            }
+          ],
+          "tag": "Inline"
+        },
+        {
+          "fields": [
+            {
+              "name": "id",
+              "optionality": {
+                "$type": "required"
+              },
+              "type": {
+                "$type": "str"
+              }
+            }
+          ],
+          "tag": "Ref"
+        }
+      ],
+      "name": "Source",
+      "params": []
+    }
+  ],
+  "version": 1
+}

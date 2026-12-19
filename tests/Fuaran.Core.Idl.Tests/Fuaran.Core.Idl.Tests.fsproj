@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <WarningsAsErrors>$(WarningsAsErrors);FS3390</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Fixtures/ChildProcess.fs" />
+    <Compile Include="Fixtures/Approval.fs" />
+    <Compile Include="Fixtures/Roster.fs" />
+    <Compile Include="Fixtures/Snapshots.fs" />
+    <Compile Include="Fixtures/OwnedConformance.fs" />
+    <Compile Include="Fixtures/SiblingCorpus.fs" />
+    <Compile Include="Fixtures/Checked.fs" />
+    <Compile Include="Fixtures/VectorStamp.fs" />
+    <Compile Include="Fixtures/MiniIdl.fs" />
+    <Compile Include="Fixtures/SecondDomainIdl.fs" />
+    <Compile Include="Fixtures/ScoreDomainIdl.fs" />
+    <Compile Include="Fixtures/ReferenceIdl.fs" />
+    <Compile Include="Fixtures/DecodeVectorsIdl.fs" />
+    <Compile Include="Fixtures/RefusalCornersIdl.fs" />
+    <Compile Include="Fixtures/DeriveIdl.fs" />
+    <Compile Include="Fixtures/SpecDecodersIdl.fs" />
+    <Compile Include="Fixtures/OmitWhenEmptyIdl.fs" />
+    <Compile Include="Fixtures/CanonicalFormHostsIdl.fs" />
+    <Compile Include="Fixtures/WiderDefaultsIdl.fs" />
+    <Compile Include="Fixtures/IdlClassifyFixtures.fs" />
+    <Compile Include="Fixtures/IdentityIdl.fs" />
+    <Compile Include="Fixtures/ContractsIdl.fs" />
+    <Compile Include="Fixtures/ContractsCorpus.fs" />
+    <Compile Include="Fixtures/LayoutIdl.fs" />
+    <Compile Include="Fixtures/ParameterisedRecordsIdl.fs" />
+    <Compile Include="Fixtures/GeneratedModules.fs" />
+    <Compile Include="Fixtures/CanonicalFormVectorExport.fs" />
+    <Compile Include="Fixtures/CertificationVectors.fs" />
+    <Compile Include="Fixtures/FStarModels.fs" />
+    <Compile Include="Fixtures/WiderUniverseCorpus.fs" />
+
+    <Compile Include="MiniGenerated.fs" />
+    <Compile Include="IdlSpikeTests.fs" />
+    <Compile Include="IdlEnumWireTests.fs" />
+    <Compile Include="IdlWireShapeTests.fs" />
+    <Compile Include="IdlAnnotationTests.fs" />
+    <Compile Include="IdlKindAnnotationTests.fs" />
+    <Compile Include="DocAnnotatedGenerated.fs" />
+    <Compile Include="IdlDocAnnotationTests.fs" />
+    <Compile Include="IdlProposalTests.fs" />
+    <Compile Include="DocGenerated.fs" />
+    <Compile Include="SecondDomainSpike.fs" />
+    <Compile Include="ScoreDomainSpike.fs" />
+    <Compile Include="IdlCertificationTests.fs" />
+    <Compile Include="IdlDiffTests.fs" />
+    <Compile Include="IdlCodegenEolTests.fs" />
+    <Compile Include="IdlCodegenRefusalTests.fs" />
+    <Compile Include="IdlStabilityClassTests.fs" />
+    <Compile Include="IdlFStarTargetTests.fs" />
+    <Compile Include="IdlTrustTests.fs" />
+    <Compile Include="IdlArtifactTests.fs" />
+    <Compile Include="IdlEnvelopeTests.fs" />
+    <Compile Include="IdlValidationTests.fs" />
+    <Compile Include="ScoreGenerated.fs" />
+    <Compile Include="ReferencePrelude.fs" />
+    <Compile Include="ReferenceGenerated.fs" />
+    <Compile Include="ParameterisedRecordsGenerated.fs" />
+    <Compile Include="ParameterisedRecordsFlatGenerated.fs" />
+    <Compile Include="IdlThreeHostTests.fs" />
+    <Compile Include="IdlSchemaValidatorTests.fs" />
+    <Compile Include="DecodeVectorsGenerated.fs" />
+    <Compile Include="RefusalCornersGenerated.fs" />
+    <Compile Include="CanonicalFormGenerated.fs" />
+    <Compile Include="IdlRefusalHostTests.fs" />
+    <Compile Include="DeriveGenerated.fs" />
+    <Compile Include="IdlDeriveTests.fs" />
+    <Compile Include="SeamIdl.fs" />
+    <Compile Include="IdlCanonicalFormTests.fs" />
+    <Compile Include="IdlOmitWhenEmptyTests.fs" />
+    <Compile Include="IdlWiderDefaultsTests.fs" />
+    <Compile Include="SpecDecodersGenerated.fs" />
+    <Compile Include="IdlSpecDecoderTests.fs" />
+    <Compile Include="LayoutGenerated.fs" />
+    <Compile Include="LayoutDerivedGenerated.fs" />
+    <Compile Include="LayoutCodecGenerated.fs" />
+    <Compile Include="IdlLayoutTests.fs" />
+    <Compile Include="IdlLayoutTypeScriptTests.fs" />
+    <Compile Include="IdlRecordParamsTests.fs" />
+    <Compile Include="IdlCanonicalFormEmissionTests.fs" />
+    <Compile Include="IdlInstantiationsTests.fs" />
+    <Compile Include="IdlRecordInstantiationTests.fs" />
+    <Compile Include="ParameterisedRecordsDerivedGenerated.fs" />
+    <Compile Include="ParameterisedRecordsCodecGenerated.fs" />
+    <Compile Include="ParameterisedRecordsDefaultsGenerated.fs" />
+    <Compile Include="IdlRecordFSharpTests.fs" />
+    <Compile Include="IdlRecordTypeScriptTests.fs" />
+    <Compile Include="IdlRecordFStarTests.fs" />
+    <Compile Include="IdlRecordEvolutionTests.fs" />
+    <Compile Include="IdlStampTests.fs" />
+    <Compile Include="IdlKeyedSlotTests.fs" />
+    <Compile Include="IdlWiderUniverseTests.fs" />
+    <Compile Include="IdlContractTests.fs" />
+    <Compile Include="IdlContractDiffTests.fs" />
+    <Compile Include="IdlContractEmitTests.fs" />
+    <Compile Include="IdlCheckedVocabularyTests.fs" />
+    <Compile Include="PublicSurfaceTests.fs" />
+    <Compile Include="WireSurfaceTests.fs" />
+    <Compile Include="CrossAssemblyInliningTests.fs" />
+    <Compile Include="PackageTests.fs" />
+    <Compile Include="ProofsLadderTests.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Fuaran.Core.Idl\Fuaran.Core.Idl.fsproj" />
+    <ProjectReference Include="..\..\src\Fuaran.Core.Idl.Codegen\Fuaran.Core.Idl.Codegen.fsproj" />
+    <ProjectReference Include="..\..\src\Fuaran.Core.Idl.Cli\Fuaran.Core.Idl.Cli.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FSharp.Core" />
+    <PackageReference Include="Fuaran.Core.Wire" />
+    <PackageReference Include="Fuaran.Core.Function" />
+    <PackageReference Include="Fuaran.Core.Conformance" />
+    <PackageReference Include="Expecto" />
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+</Project>

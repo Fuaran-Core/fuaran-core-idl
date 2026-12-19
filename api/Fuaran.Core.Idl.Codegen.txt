@@ -1,0 +1,633 @@
+# Fuaran.Core.Idl.Codegen — public contract surface (Revision 183).
+# GENERATED from the built assembly's IL metadata. Do not hand-edit: regenerate with
+#   CORE_APPROVE_API=1 dotnet run --project tests/Fuaran.Core.Idl.Tests
+# and stage the baselines you meant to move BY NAME — the switch rewrites them all.
+# One ordinal-sorted line per externally-visible type, member, record field and union case.
+# See STABILITY.md "Public-surface baselines" for what each move class means.
+attribute Fuaran.Core.Idl.Codegen.Types.Bump RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.Derivation RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.KindTable RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.MethodPromise RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.PresenceSnap RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.ProvenanceModule RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.Strength RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Codegen.Types.VerdictClass RequireQualifiedAccess
+attribute Fuaran.Core.Idl.CodegenErrorModule RequireQualifiedAccess
+attribute Fuaran.Core.Idl.FStarTarget RequireQualifiedAccess
+ctor Fuaran.Core.Idl.Codegen.Types.ArgumentSnap..ctor(System.String, System.String, Fuaran.Core.Idl.Codegen.Types.WireType, Fuaran.Core.Idl.Codegen.Types.PresenceSnap, Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.ConstraintSnap>, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.CaseSnap..ctor(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>, System.String, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.Classification..ctor(Fuaran.Core.Idl.Codegen.Types.Change, Fuaran.Core.Idl.Codegen.Types.Severity, System.String, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.CodecOnly..ctor(Microsoft.FSharp.Collections.FSharpList`1<System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>)
+ctor Fuaran.Core.Idl.Codegen.Types.ConstraintSnap..ctor(System.String, Microsoft.FSharp.Core.FSharpOption`1<System.Tuple`2<System.Double, System.Double>>, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.ContractSnap..ctor(Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.MethodSnap>, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.DecodeVectors..ctor(Fuaran.Core.Idl.Codegen.Types.VectorModel, Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+ctor Fuaran.Core.Idl.Codegen.Types.EnumSnap..ctor(Microsoft.FSharp.Collections.FSharpList`1<System.String>, Microsoft.FSharp.Collections.FSharpList`1<System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>)
+ctor Fuaran.Core.Idl.Codegen.Types.FieldSnap..ctor(System.String, System.String, Fuaran.Core.Idl.Codegen.Types.WireType, Fuaran.Core.Idl.Codegen.Types.HostSurface, Fuaran.Core.Idl.Codegen.Types.PresenceSnap, System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>, System.String, System.Boolean)
+ctor Fuaran.Core.Idl.Codegen.Types.GenSupport..ctor(Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>, Microsoft.FSharp.Core.FSharpOption`1<System.String>, Microsoft.FSharp.Core.FSharpOption`1<System.String>, Microsoft.FSharp.Core.FSharpOption`1<System.String>, Microsoft.FSharp.Core.FSharpOption`1<System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.KindProjection>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.KindTable>)
+ctor Fuaran.Core.Idl.Codegen.Types.Host..ctor(System.String, System.String, Fuaran.Core.Idl.Codegen.Types.HostRole)
+ctor Fuaran.Core.Idl.Codegen.Types.HostSurface..ctor(Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, Fuaran.Core.JVal>>)
+ctor Fuaran.Core.Idl.Codegen.Types.KindProjection..ctor(System.String, System.String, System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>, Microsoft.FSharp.Core.FSharpOption`1<System.String>, Microsoft.FSharp.Core.FSharpOption`1<Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.IdlField>>)
+ctor Fuaran.Core.Idl.Codegen.Types.KindVerdict..ctor(System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>)
+ctor Fuaran.Core.Idl.Codegen.Types.MethodSnap..ctor(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.ArgumentSnap>, Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.WireType>, System.String, System.String, System.String, System.Boolean, System.String, System.Boolean, Microsoft.FSharp.Collections.FSharpList`1<System.String>, System.Tuple`2<System.Boolean, System.Boolean>, System.String, Microsoft.FSharp.Core.FSharpOption`1<System.Tuple`2<System.Int32, System.Int32>>, Microsoft.FSharp.Collections.FSharpList`1<System.Int32>, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.Obligation..ctor(System.String, Fuaran.Core.Idl.Codegen.Types.Strength, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.Provenance..ctor(Microsoft.FSharp.Collections.FSharpList`1<System.String>, Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+ctor Fuaran.Core.Idl.Codegen.Types.Snapshot..ctor(System.Int32, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.UnionSnap>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.EnumSnap>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>>, Microsoft.FSharp.Collections.FSharpMap`2<System.Tuple`2<System.String, System.String>, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.Tuple`2<System.String, System.String>, System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.Tuple`2<System.String, System.String>, System.String>, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>, System.String, System.String, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.ContractSnap>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>)
+ctor Fuaran.Core.Idl.Codegen.Types.UnionSnap..ctor(Microsoft.FSharp.Collections.FSharpList`1<System.String>, Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.CaseSnap>, Microsoft.FSharp.Collections.FSharpList`1<System.String>, Microsoft.FSharp.Core.FSharpOption`1<System.String>, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.VectorModel..ctor(System.String, System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+ctor Fuaran.Core.Idl.Codegen.Types.Verdict..ctor(System.Tuple`2<System.Int32, System.Int32>, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Classification>, Fuaran.Core.Versioning+Evolution, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Classification>, System.Boolean, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FSharpConsequence>, System.String, System.String)
+ctor Fuaran.Core.Idl.Codegen.Types.WireType..ctor(System.String, Fuaran.Core.JVal)
+ctor Fuaran.Core.Idl.HostPreludeRef..ctor(System.String, System.String)
+ctor Fuaran.Core.Idl.SupportDocument..ctor(Fuaran.Core.Idl.Codegen.Types.GenSupport, Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.HostPreludeRef>)
+ctor Fuaran.Core.Idl.Trust+AllowEntry..ctor(System.String, System.String, System.String)
+ctor Fuaran.Core.Idl.Trust+Policy..ctor(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Trust+AllowEntry>, Microsoft.FSharp.Collections.FSharpSet`1<System.Tuple`2<System.String, System.String>>, Microsoft.FSharp.Collections.FSharpSet`1<System.Tuple`2<System.String, System.String>>)
+field Fuaran.Core.Idl.Codegen.Types.Bump+Tags.Bumped : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Bump+Tags.Undecided : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArgumentAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArgumentConstraintChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArgumentOptionalityChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArgumentRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArgumentTypeChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArgumentsReordered : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ArtifactVersionChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ContractAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ContractHostFactChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.ContractRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.DefaultAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.DefaultChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.DefaultRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumCaseAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumCaseAliasesChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumCaseAnnotationsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumCaseRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumHostMappingChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.EnumRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldAliasesChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldAnnotationsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldHostSurfaceChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldKeyedChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldOptionalityChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldPresenceChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldTypeChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.FieldTypeRestated : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.HardenPolicyChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.KindAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.KindAnnotationsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.KindCategoryChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.KindRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.KindRenamed : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodAuthorityChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodEffectChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodPromiseChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodResultChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodServesChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.MethodShapeChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.OpAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.OpRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.RecordAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.RecordParamsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.RecordRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.SupportChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.TypeAnnotationsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.TypeLayoutChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionCaseAdded : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionCaseAnnotationsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionCaseHostedChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionCaseRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionParamsChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionRemoved : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionTagRuleChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.UnionTransparencyChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Change+Tags.WireShapeChanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.DefaultRecords : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.Fold : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.KeyedPositions : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.KindTable : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.MapMsg : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.Projections : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.SlotsOf : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.SpecDecoders : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.StructuralAccess : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Derivation+Tags.VocabularyConstants : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags.ExhaustiveMatch : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags.FullLiteralConstruction : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags.GeneratedShapeUnreadable : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags.NoGeneratedShapeChange : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags.StalePackageSlot : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags.TypeNameReference : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.HostRole+Tags.CodecHost : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.HostRole+Tags.RenderProjection : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.KindTable+Tags.Bool : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.KindTable+Tags.Enum : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.KindTable+Tags.OptionalField : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.KindTable+Tags.Text : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.KindTable+Tags.Texts : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.MethodPromise+Tags.Destination : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.MethodPromise+Tags.Idempotent : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.MethodPromise+Tags.RateLimit : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.MethodPromise+Tags.ReadPolicy : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.MethodPromise+Tags.Record : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Owner+Tags.OKind : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Owner+Tags.ONodeEnvelope : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Owner+Tags.OOp : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Owner+Tags.ORecord : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Owner+Tags.OUnionCase : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Tags.HostOnly : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Tags.OmitDefault : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Tags.Optional : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Tags.Required : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Tags.Unrecognised : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Severity+Tags.Additive : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Severity+Tags.BreakingForEmitters : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Severity+Tags.BreakingWire : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Severity+Tags.HostSurfaceOnly : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Severity+Tags.Unclassifiable : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Strength+Tags.Check : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Strength+Tags.NotBound : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.Strength+Tags.Required : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.VerdictClass+Tags.Additive : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.VerdictClass+Tags.Breaking : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.VerdictClass+Tags.HostSurface : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.VerdictClass+Tags.Unchanged : System.Int32 (literal)
+field Fuaran.Core.Idl.Codegen.Types.VerdictClass+Tags.Undecided : System.Int32 (literal)
+field Fuaran.Core.Idl.CodegenError+Tags.MultiChildFieldKind : System.Int32 (literal)
+field Fuaran.Core.Idl.CodegenError+Tags.RequiredEnvelopeField : System.Int32 (literal)
+field Fuaran.Core.Idl.CodegenError+Tags.UndeclaredHardenToken : System.Int32 (literal)
+field Fuaran.Core.Idl.CodegenError+Tags.UnmodellableInFStar : System.Int32 (literal)
+field Fuaran.Core.Idl.CodegenError+Tags.UnsupportedConstruct : System.Int32 (literal)
+field Fuaran.Core.Idl.CodegenError+Tags.UnsupportedDefault : System.Int32 (literal)
+field Fuaran.Core.Idl.SupportArtifact.version : System.Int32 (literal)
+field Fuaran.Core.Idl.Trust+CustomGate+Tags.Allowed : System.Int32 (literal)
+field Fuaran.Core.Idl.Trust+CustomGate+Tags.InertPlaceholder : System.Int32 (literal)
+method Fuaran.Core.Idl.CodegenErrorModule.describe(Fuaran.Core.Idl.CodegenError) : System.String
+method Fuaran.Core.Idl.Diff.absorbedWhenUnknownMembersIgnored(Fuaran.Core.Idl.Codegen.Types.Classification) : System.Boolean
+method Fuaran.Core.Idl.Diff.bumpProfile(Fuaran.Core.Versioning+Capability, Fuaran.Core.Idl.Codegen.Types.Verdict) : Fuaran.Core.Idl.Codegen.Types.Bump
+method Fuaran.Core.Idl.Diff.bumpProfileUnder(Fuaran.Core.Versioning+DecodeRule, Fuaran.Core.Versioning+Capability, Fuaran.Core.Idl.Codegen.Types.Verdict) : Fuaran.Core.Idl.Codegen.Types.Bump
+method Fuaran.Core.Idl.Diff.changes(Fuaran.Core.Idl.Codegen.Types.Snapshot, Fuaran.Core.Idl.Codegen.Types.Snapshot) : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Change>
+method Fuaran.Core.Idl.Diff.classLabel(Fuaran.Core.Idl.Codegen.Types.VerdictClass) : System.String
+method Fuaran.Core.Idl.Diff.classOfLabel(System.String) : Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.VerdictClass>
+method Fuaran.Core.Idl.Diff.classify(Fuaran.Core.Idl.Codegen.Types.Change) : Fuaran.Core.Idl.Codegen.Types.Classification
+method Fuaran.Core.Idl.Diff.consequenceLabel(Fuaran.Core.Idl.Codegen.Types.FSharpConsequence) : System.String
+method Fuaran.Core.Idl.Diff.consequenceWhy(Fuaran.Core.Idl.Codegen.Types.FSharpConsequence) : System.String
+method Fuaran.Core.Idl.Diff.consequences(Fuaran.Core.Idl.Codegen.Types.Classification) : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FSharpConsequence>
+method Fuaran.Core.Idl.Diff.evolution(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Classification>) : Fuaran.Core.Versioning+Evolution
+method Fuaran.Core.Idl.Diff.exitCode(Fuaran.Core.Idl.Codegen.Types.VerdictClass) : System.Int32
+method Fuaran.Core.Idl.Diff.obligations(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Host>, Fuaran.Core.Idl.Codegen.Types.Classification) : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Obligation>
+method Fuaran.Core.Idl.Diff.ofArtifacts(System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>, System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.Codegen.Types.Verdict, System.String>
+method Fuaran.Core.Idl.Diff.ofValues(Fuaran.Core.Idl.Idl, Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.SupportDocument>, Fuaran.Core.Idl.Idl, Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.SupportDocument>) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.Codegen.Types.Verdict, System.String>
+method Fuaran.Core.Idl.Diff.parse(System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.Codegen.Types.Snapshot, System.String>
+method Fuaran.Core.Idl.Diff.report(System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Host>, Fuaran.Core.Idl.Codegen.Types.Verdict) : System.String
+method Fuaran.Core.Idl.Diff.run(Microsoft.FSharp.Core.FSharpOption`1<System.String>, System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>, System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.Tuple`2<System.String, Fuaran.Core.Idl.Codegen.Types.Verdict>, System.String>
+method Fuaran.Core.Idl.Diff.verdict(Fuaran.Core.Idl.Codegen.Types.Snapshot, Fuaran.Core.Idl.Codegen.Types.Snapshot) : Fuaran.Core.Idl.Codegen.Types.Verdict
+method Fuaran.Core.Idl.Diff.verdictBlock(Fuaran.Core.Idl.Codegen.Types.Verdict) : System.String
+method Fuaran.Core.Idl.Diff.verdictClass(Fuaran.Core.Idl.Codegen.Types.Verdict) : Fuaran.Core.Idl.Codegen.Types.VerdictClass
+method Fuaran.Core.Idl.FStarTarget.beyondEnvelope(Fuaran.Core.Idl.CheckedIdl, System.String) : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+method Fuaran.Core.Idl.FStarTarget.contractTypes(Fuaran.Core.Idl.CheckedIdl, System.String) : Microsoft.FSharp.Core.FSharpResult`2<System.Tuple`2<Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>>, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.FStarTarget.partition(Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.KindVerdict>
+method Fuaran.Core.Idl.FStarTarget.proofKinds(Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+method Fuaran.Core.Idl.FStarTarget.proofsModule(System.String, System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.FStarTarget.proofsModuleFrom(Fuaran.Core.Idl.Codegen.Types.Provenance, System.String, System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.FStarTarget.vectorsModule(System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.VectorModel>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.FStarTarget.vectorsModuleWith(System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.VectorModel>, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.DecodeVectors>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.FStarTarget.vocabularyModule(System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.FStarTarget.vocabularyModuleFrom(Fuaran.Core.Idl.Codegen.Types.Provenance, System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.contractArgumentSchemas(Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Core.FSharpResult`2<Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, System.String>>, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpCodecModule(Fuaran.Core.Idl.Codegen.Types.GenSupport, Fuaran.Core.Idl.Codegen.Types.CodecOnly, System.String, Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpCodecModuleWith(Fuaran.Core.Idl.Codegen.Types.GenSupport, Fuaran.Core.Idl.Codegen.Types.CodecOnly, Microsoft.FSharp.Collections.FSharpList`1<System.String>, System.String, Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpModule(System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpModuleDerived(Fuaran.Core.Idl.Codegen.Types.GenSupport, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Derivation>, System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpModuleWith(Fuaran.Core.Idl.Codegen.Types.GenSupport, System.String, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpTypes(Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.fsharpValue(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.IdlType, Fuaran.Core.Idl.IdlValue) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.jsonSchema(Fuaran.Core.Idl.CheckedIdl) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.methodArgumentsSchema(Fuaran.Core.Idl.CheckedIdl, System.String) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.provenanceHeader(System.String, System.String, System.String) : System.String
+method Fuaran.Core.Idl.Gen.typescriptDeclarations(Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.typescriptDeclarationsDerived(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Derivation>, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.typescriptModule(Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.typescriptModuleDerived(Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Derivation>, Fuaran.Core.Idl.CheckedIdl, Microsoft.FSharp.Collections.FSharpList`1<System.String>) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Gen.typescriptValue(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.IdlType, Fuaran.Core.Idl.IdlValue) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.SupportArtifact.json(Fuaran.Core.Idl.SupportDocument) : Fuaran.Core.JVal
+method Fuaran.Core.Idl.SupportArtifact.ofJson(Fuaran.Core.JVal) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.SupportDocument, System.String>
+method Fuaran.Core.Idl.SupportArtifact.parse(System.String) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.SupportDocument, System.String>
+method Fuaran.Core.Idl.SupportArtifact.parseDetailed(System.String) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.SupportDocument, Fuaran.Core.DecodeError>
+method Fuaran.Core.Idl.SupportArtifact.render(Fuaran.Core.Idl.SupportDocument) : System.String
+method Fuaran.Core.Idl.Trust.checkHardenPolicy(Fuaran.Core.Idl.Idl, Fuaran.Core.Idl.Trust+Policy) : Microsoft.FSharp.Core.FSharpResult`2<Microsoft.FSharp.Core.Unit, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Trust.harden(Fuaran.Core.Idl.Idl, Fuaran.Core.Idl.Trust+Policy, Fuaran.Core.Idl.IdlValue) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.IdlValue, Fuaran.Core.Idl.CodegenError>
+method Fuaran.Core.Idl.Trust.scaffoldFSharp(Fuaran.Core.Idl.Trust+Policy, Fuaran.Core.Idl.CheckedIdl, System.String, System.String, Fuaran.Core.Idl.IdlValue) : Microsoft.FSharp.Core.FSharpResult`2<System.String, System.String>
+property Fuaran.Core.Idl.Codegen.Types.GenSupport.Empty : Fuaran.Core.Idl.Codegen.Types.GenSupport { get } (static)
+property Fuaran.Core.Idl.Codegen.Types.HostSurface.Text : System.String { get }
+property Fuaran.Core.Idl.Codegen.Types.Owner.Describe : System.String { get }
+property Fuaran.Core.Idl.Codegen.Types.Owner.Key : System.String { get }
+property Fuaran.Core.Idl.Codegen.Types.PresenceSnap.Class : System.String { get }
+property Fuaran.Core.Idl.Codegen.Types.PresenceSnap.Label : System.String { get }
+property Fuaran.Core.Idl.Codegen.Types.ProvenanceModule.supplied : Fuaran.Core.Idl.Codegen.Types.Provenance { get }
+property Fuaran.Core.Idl.Codegen.Types.WireType.Text : System.String { get }
+property Fuaran.Core.Idl.Diff.allClasses : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.VerdictClass> { get }
+property Fuaran.Core.Idl.Diff.allConsequences : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FSharpConsequence> { get }
+property Fuaran.Core.Idl.Diff.consequenceTable : System.String { get }
+property Fuaran.Core.Idl.Diff.mappingTable : System.String { get }
+property Fuaran.Core.Idl.FStarTarget.presenceSplitAt : System.Int32 { get }
+property Fuaran.Core.Idl.SupportArtifact.decoder : Microsoft.FSharp.Core.FSharpFunc`2<Fuaran.Core.JVal, Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.SupportDocument, Fuaran.Core.DecodeError>> { get }
+property Fuaran.Core.Idl.SupportDocument.Empty : Fuaran.Core.Idl.SupportDocument { get } (static)
+record-field Fuaran.Core.Idl.Codegen.Types.ArgumentSnap.ArgumentDoc #5 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.ArgumentSnap.Constraint #4 : Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.ConstraintSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.ArgumentSnap.Label #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.ArgumentSnap.Name #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.ArgumentSnap.Presence #3 : Fuaran.Core.Idl.Codegen.Types.PresenceSnap
+record-field Fuaran.Core.Idl.Codegen.Types.ArgumentSnap.Wire #2 : Fuaran.Core.Idl.Codegen.Types.WireType
+record-field Fuaran.Core.Idl.Codegen.Types.CaseSnap.Annotations #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.CaseSnap.Fields #0 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.CaseSnap.Hosted #2 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Classification.Change #0 : Fuaran.Core.Idl.Codegen.Types.Change
+record-field Fuaran.Core.Idl.Codegen.Types.Classification.Citation #3 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Classification.Rationale #2 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Classification.Severity #1 : Fuaran.Core.Idl.Codegen.Types.Severity
+record-field Fuaran.Core.Idl.Codegen.Types.CodecOnly.HostTypes #1 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.CodecOnly.Roots #0 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.ConstraintSnap.Bounds #1 : Microsoft.FSharp.Core.FSharpOption`1<System.Tuple`2<System.Double, System.Double>>
+record-field Fuaran.Core.Idl.Codegen.Types.ConstraintSnap.Kind #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.ConstraintSnap.Text #2 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.ContractSnap.ContractDoc #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.ContractSnap.Methods #0 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.MethodSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.DecodeVectors.Read #0 : Fuaran.Core.Idl.Codegen.Types.VectorModel
+record-field Fuaran.Core.Idl.Codegen.Types.DecodeVectors.Refused #1 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.EnumSnap.CaseAliases #3 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>
+record-field Fuaran.Core.Idl.Codegen.Types.EnumSnap.CaseAnnotations #2 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.EnumSnap.HostCases #1 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.EnumSnap.WireCases #0 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Aliases #6 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Annotations #5 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Host #3 : Fuaran.Core.Idl.Codegen.Types.HostSurface
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Keyed #8 : System.Boolean
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Label #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Name #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Presence #4 : Fuaran.Core.Idl.Codegen.Types.PresenceSnap
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.PresenceCondition #7 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.FieldSnap.Wire #2 : Fuaran.Core.Idl.Codegen.Types.WireType
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.AccessorSplice #4 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.CaseRefines #5 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.DecodeSplice #3 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.Docs #0 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.EncodeSplice #2 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.KindProjections #6 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.KindProjection>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.KindTables #7 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.KindTable>
+record-field Fuaran.Core.Idl.Codegen.Types.GenSupport.TypeSplice #1 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Host.Id #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Host.Language #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Host.Role #2 : Fuaran.Core.Idl.Codegen.Types.HostRole
+record-field Fuaran.Core.Idl.Codegen.Types.HostSurface.Blocks #0 : Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, Fuaran.Core.JVal>>
+record-field Fuaran.Core.Idl.Codegen.Types.KindProjection.Decoder #2 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.KindProjection.Encoder #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.KindProjection.MapMsg #4 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.KindProjection.Mk #3 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.KindProjection.RecordFields #5 : Microsoft.FSharp.Core.FSharpOption`1<Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.IdlField>>
+record-field Fuaran.Core.Idl.Codegen.Types.KindProjection.SpecDecl #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.KindVerdict.Refusal #1 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.KindVerdict.Tag #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Arguments #0 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.ArgumentSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.AuditKind #10 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Authority #8 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Destination #5 : System.Boolean
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Effect #4 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Idempotent #7 : System.Boolean
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.MethodDoc #13 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.RateLimit #11 : Microsoft.FSharp.Core.FSharpOption`1<System.Tuple`2<System.Int32, System.Int32>>
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.ReadPolicy #6 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Record #9 : System.Tuple`2<System.Boolean, System.Boolean>
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Result #1 : Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.WireType>
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.ResultLabel #2 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Serves #12 : Microsoft.FSharp.Collections.FSharpList`1<System.Int32>
+record-field Fuaran.Core.Idl.Codegen.Types.MethodSnap.Shape #3 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Obligation.Note #2 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Obligation.Strength #1 : Fuaran.Core.Idl.Codegen.Types.Strength
+record-field Fuaran.Core.Idl.Codegen.Types.Obligation.Surface #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Provenance.Origin #0 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Provenance.Proves #1 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Contracts #16 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.ContractSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Defaults #11 : Microsoft.FSharp.Collections.FSharpMap`2<System.Tuple`2<System.String, System.String>, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Enums #7 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.EnumSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Harden #15 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.KindAnnotations #3 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.KindCategory #2 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Kinds #1 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.NodeFields #12 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.OpAnnotations #5 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Ops #4 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.RecordParams #17 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Records #8 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FieldSnap>>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Support #13 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.TypeAnnotations #9 : Microsoft.FSharp.Collections.FSharpMap`2<System.Tuple`2<System.String, System.String>, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.TypeLayouts #10 : Microsoft.FSharp.Collections.FSharpMap`2<System.Tuple`2<System.String, System.String>, System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Unions #6 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.UnionSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Version #0 : System.Int32
+record-field Fuaran.Core.Idl.Codegen.Types.Snapshot.Wire #14 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.UnionSnap.CaseOrder #2 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.UnionSnap.Cases #1 : Microsoft.FSharp.Collections.FSharpMap`2<System.String, Fuaran.Core.Idl.Codegen.Types.CaseSnap>
+record-field Fuaran.Core.Idl.Codegen.Types.UnionSnap.Params #0 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.UnionSnap.TagRule #4 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.UnionSnap.TransparentCase #3 : Microsoft.FSharp.Core.FSharpOption`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.VectorModel.Idl #2 : Fuaran.Core.Idl.CheckedIdl
+record-field Fuaran.Core.Idl.Codegen.Types.VectorModel.Model #0 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.VectorModel.Prefix #1 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.VectorModel.Wires #3 : Microsoft.FSharp.Collections.FSharpList`1<System.String>
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.BreaksEmitters #4 : System.Boolean
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.Changes #1 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Classification>
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.Encoding #0 : System.Tuple`2<System.Int32, System.Int32>
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.Evolution #2 : Fuaran.Core.Versioning+Evolution
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.FSharpConsequences #5 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.FSharpConsequence>
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.ProfileAdvice #7 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.StabilityImpact #6 : System.String
+record-field Fuaran.Core.Idl.Codegen.Types.Verdict.Undecided #3 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Classification>
+record-field Fuaran.Core.Idl.Codegen.Types.WireType.Shape #1 : Fuaran.Core.JVal
+record-field Fuaran.Core.Idl.Codegen.Types.WireType.Tag #0 : System.String
+record-field Fuaran.Core.Idl.HostPreludeRef.Module #0 : System.String
+record-field Fuaran.Core.Idl.HostPreludeRef.Path #1 : System.String
+record-field Fuaran.Core.Idl.SupportDocument.HostPrelude #1 : Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.HostPreludeRef>
+record-field Fuaran.Core.Idl.SupportDocument.Support #0 : Fuaran.Core.Idl.Codegen.Types.GenSupport
+record-field Fuaran.Core.Idl.Trust+AllowEntry.ComponentId #1 : System.String
+record-field Fuaran.Core.Idl.Trust+AllowEntry.Hash #2 : System.String
+record-field Fuaran.Core.Idl.Trust+AllowEntry.ModuleId #0 : System.String
+record-field Fuaran.Core.Idl.Trust+Policy.Allowlist #0 : Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Trust+AllowEntry>
+record-field Fuaran.Core.Idl.Trust+Policy.MarkdownFields #2 : Microsoft.FSharp.Collections.FSharpSet`1<System.Tuple`2<System.String, System.String>>
+record-field Fuaran.Core.Idl.Trust+Policy.UrlFields #1 : Microsoft.FSharp.Collections.FSharpSet`1<System.Tuple`2<System.String, System.String>>
+type Fuaran.Core.Idl.Codegen.Types.ArgumentSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.Bump (union)
+type Fuaran.Core.Idl.Codegen.Types.Bump+Bumped (type)
+type Fuaran.Core.Idl.Codegen.Types.Bump+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.Bump+Undecided (type)
+type Fuaran.Core.Idl.Codegen.Types.CaseSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.Change (union)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArgumentAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArgumentConstraintChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArgumentOptionalityChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArgumentRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArgumentTypeChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArgumentsReordered (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ArtifactVersionChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ContractAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ContractHostFactChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+ContractRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+DefaultAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+DefaultChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+DefaultRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumCaseAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumCaseAliasesChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumCaseAnnotationsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumCaseRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumHostMappingChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+EnumRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldAliasesChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldAnnotationsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldHostSurfaceChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldKeyedChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldOptionalityChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldPresenceChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldTypeChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+FieldTypeRestated (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+HardenPolicyChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+KindAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+KindAnnotationsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+KindCategoryChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+KindRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+KindRenamed (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodAuthorityChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodEffectChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodPromiseChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodResultChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodServesChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+MethodShapeChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+OpAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+OpRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+RecordAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+RecordParamsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+RecordRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+SupportChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+TypeAnnotationsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+TypeLayoutChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionCaseAdded (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionCaseAnnotationsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionCaseHostedChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionCaseRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionParamsChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionRemoved (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionTagRuleChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+UnionTransparencyChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Change+WireShapeChanged (type)
+type Fuaran.Core.Idl.Codegen.Types.Classification (record)
+type Fuaran.Core.Idl.Codegen.Types.CodecOnly (record)
+type Fuaran.Core.Idl.Codegen.Types.ConstraintSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.ContractSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.DecodeVectors (record)
+type Fuaran.Core.Idl.Codegen.Types.Derivation (union)
+type Fuaran.Core.Idl.Codegen.Types.Derivation+Fold (type)
+type Fuaran.Core.Idl.Codegen.Types.Derivation+KindTable (type)
+type Fuaran.Core.Idl.Codegen.Types.Derivation+Projections (type)
+type Fuaran.Core.Idl.Codegen.Types.Derivation+SlotsOf (type)
+type Fuaran.Core.Idl.Codegen.Types.Derivation+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.EnumSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.FSharpConsequence (union)
+type Fuaran.Core.Idl.Codegen.Types.FSharpConsequence+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.FieldSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.GenSupport (record)
+type Fuaran.Core.Idl.Codegen.Types.Host (record)
+type Fuaran.Core.Idl.Codegen.Types.HostRole (union)
+type Fuaran.Core.Idl.Codegen.Types.HostRole+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.HostSurface (record)
+type Fuaran.Core.Idl.Codegen.Types.KindProjection (record)
+type Fuaran.Core.Idl.Codegen.Types.KindTable (union)
+type Fuaran.Core.Idl.Codegen.Types.KindTable+Bool (type)
+type Fuaran.Core.Idl.Codegen.Types.KindTable+Enum (type)
+type Fuaran.Core.Idl.Codegen.Types.KindTable+OptionalField (type)
+type Fuaran.Core.Idl.Codegen.Types.KindTable+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.KindTable+Text (type)
+type Fuaran.Core.Idl.Codegen.Types.KindTable+Texts (type)
+type Fuaran.Core.Idl.Codegen.Types.KindVerdict (record)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise (union)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise+Destination (type)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise+Idempotent (type)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise+RateLimit (type)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise+ReadPolicy (type)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise+Record (type)
+type Fuaran.Core.Idl.Codegen.Types.MethodPromise+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.MethodSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.Obligation (record)
+type Fuaran.Core.Idl.Codegen.Types.Owner (union)
+type Fuaran.Core.Idl.Codegen.Types.Owner+OKind (type)
+type Fuaran.Core.Idl.Codegen.Types.Owner+OOp (type)
+type Fuaran.Core.Idl.Codegen.Types.Owner+ORecord (type)
+type Fuaran.Core.Idl.Codegen.Types.Owner+OUnionCase (type)
+type Fuaran.Core.Idl.Codegen.Types.Owner+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.PresenceSnap (union)
+type Fuaran.Core.Idl.Codegen.Types.PresenceSnap+OmitDefault (type)
+type Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.PresenceSnap+Unrecognised (type)
+type Fuaran.Core.Idl.Codegen.Types.Provenance (record)
+type Fuaran.Core.Idl.Codegen.Types.ProvenanceModule (module)
+type Fuaran.Core.Idl.Codegen.Types.Severity (union)
+type Fuaran.Core.Idl.Codegen.Types.Severity+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.Snapshot (record)
+type Fuaran.Core.Idl.Codegen.Types.Strength (union)
+type Fuaran.Core.Idl.Codegen.Types.Strength+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.UnionSnap (record)
+type Fuaran.Core.Idl.Codegen.Types.VectorModel (record)
+type Fuaran.Core.Idl.Codegen.Types.Verdict (record)
+type Fuaran.Core.Idl.Codegen.Types.VerdictClass (union)
+type Fuaran.Core.Idl.Codegen.Types.VerdictClass+Tags (type)
+type Fuaran.Core.Idl.Codegen.Types.WireType (record)
+type Fuaran.Core.Idl.CodegenError (union)
+type Fuaran.Core.Idl.CodegenError+MultiChildFieldKind (type)
+type Fuaran.Core.Idl.CodegenError+RequiredEnvelopeField (type)
+type Fuaran.Core.Idl.CodegenError+Tags (type)
+type Fuaran.Core.Idl.CodegenError+UndeclaredHardenToken (type)
+type Fuaran.Core.Idl.CodegenError+UnmodellableInFStar (type)
+type Fuaran.Core.Idl.CodegenError+UnsupportedConstruct (type)
+type Fuaran.Core.Idl.CodegenError+UnsupportedDefault (type)
+type Fuaran.Core.Idl.CodegenErrorModule (module)
+type Fuaran.Core.Idl.Diff (module)
+type Fuaran.Core.Idl.FStarTarget (module)
+type Fuaran.Core.Idl.Gen (module)
+type Fuaran.Core.Idl.HostPreludeRef (record)
+type Fuaran.Core.Idl.SupportArtifact (module)
+type Fuaran.Core.Idl.SupportDocument (record)
+type Fuaran.Core.Idl.Trust (module)
+type Fuaran.Core.Idl.Trust+AllowEntry (record)
+type Fuaran.Core.Idl.Trust+CustomGate (union)
+type Fuaran.Core.Idl.Trust+CustomGate+InertPlaceholder (type)
+type Fuaran.Core.Idl.Trust+CustomGate+Tags (type)
+type Fuaran.Core.Idl.Trust+Policy (record)
+union-case Fuaran.Core.Idl.Codegen.Types.Bump.NewBumped #0(Item: Fuaran.Core.Versioning+Capability)
+union-case Fuaran.Core.Idl.Codegen.Types.Bump.NewUndecided #1(rows: Microsoft.FSharp.Collections.FSharpList`1<Fuaran.Core.Idl.Codegen.Types.Classification>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArgumentAdded #47(method: System.String, Item2: Fuaran.Core.Idl.Codegen.Types.ArgumentSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArgumentConstraintChanged #52(method: System.String, name: System.String, before: Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.ConstraintSnap>, after: Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.Idl.Codegen.Types.ConstraintSnap>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArgumentOptionalityChanged #51(method: System.String, name: System.String, before: Fuaran.Core.Idl.Codegen.Types.PresenceSnap, after: Fuaran.Core.Idl.Codegen.Types.PresenceSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArgumentRemoved #48(method: System.String, name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArgumentTypeChanged #50(method: System.String, name: System.String, before: Fuaran.Core.Idl.Codegen.Types.ArgumentSnap, after: Fuaran.Core.Idl.Codegen.Types.ArgumentSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArgumentsReordered #49(method: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewArtifactVersionChanged #0(before: System.Int32, after: System.Int32)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewContractAdded #43(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewContractHostFactChanged #59(subject: System.String, fact: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewContractRemoved #44(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewDefaultAdded #36(kind: System.String, field: System.String, value: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewDefaultChanged #38(kind: System.String, field: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewDefaultRemoved #37(kind: System.String, field: System.String, value: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumAdded #17(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumCaseAdded #19(enumName: System.String, wire: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumCaseAliasesChanged #35(enumName: System.String, wire: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumCaseAnnotationsChanged #34(enumName: System.String, wire: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumCaseRemoved #20(enumName: System.String, wire: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumHostMappingChanged #21(name: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewEnumRemoved #18(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldAdded #24(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, Item2: Fuaran.Core.Idl.Codegen.Types.FieldSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldAliasesChanged #30(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldAnnotationsChanged #29(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldHostSurfaceChanged #27(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: Fuaran.Core.Idl.Codegen.Types.HostSurface, after: Fuaran.Core.Idl.Codegen.Types.HostSurface)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldKeyedChanged #42(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: System.Boolean, after: System.Boolean)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldOptionalityChanged #28(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: Fuaran.Core.Idl.Codegen.Types.FieldSnap, after: Fuaran.Core.Idl.Codegen.Types.FieldSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldPresenceChanged #31(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldRemoved #25(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, was: Fuaran.Core.Idl.Codegen.Types.FieldSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldTypeChanged #26(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: Fuaran.Core.Idl.Codegen.Types.FieldSnap, after: Fuaran.Core.Idl.Codegen.Types.FieldSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewFieldTypeRestated #61(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, name: System.String, before: Fuaran.Core.Idl.Codegen.Types.FieldSnap, after: Fuaran.Core.Idl.Codegen.Types.FieldSnap)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewHardenPolicyChanged #2(before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewKindAdded #3(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewKindAnnotationsChanged #33(Item1: Fuaran.Core.Idl.Codegen.Types.Owner, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewKindCategoryChanged #6(tag: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewKindRemoved #4(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewKindRenamed #5(before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodAdded #45(method: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodAuthorityChanged #56(method: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodEffectChanged #55(method: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodPromiseChanged #58(method: System.String, Item2: Fuaran.Core.Idl.Codegen.Types.MethodPromise)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodRemoved #46(method: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodResultChanged #53(method: System.String, before: System.String, after: System.String, erased: Microsoft.FSharp.Core.FSharpOption`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodServesChanged #57(method: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.Int32>, after: Microsoft.FSharp.Collections.FSharpList`1<System.Int32>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewMethodShapeChanged #54(method: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewOpAdded #7(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewOpRemoved #8(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewRecordAdded #22(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewRecordParamsChanged #60(name: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewRecordRemoved #23(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewSupportChanged #39(key: System.String, before: Microsoft.FSharp.Core.FSharpOption`1<System.String>, after: Microsoft.FSharp.Core.FSharpOption`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewTypeAnnotationsChanged #40(family: System.String, name: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewTypeLayoutChanged #41(family: System.String, name: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionAdded #9(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionCaseAdded #11(union: System.String, case: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionCaseAnnotationsChanged #32(union: System.String, case: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionCaseHostedChanged #16(union: System.String, case: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionCaseRemoved #12(union: System.String, case: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionParamsChanged #13(name: System.String, before: Microsoft.FSharp.Collections.FSharpList`1<System.String>, after: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionRemoved #10(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionTagRuleChanged #15(name: System.String, before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewUnionTransparencyChanged #14(name: System.String, before: Microsoft.FSharp.Core.FSharpOption`1<System.String>, after: Microsoft.FSharp.Core.FSharpOption`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Change.NewWireShapeChanged #1(before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.DefaultRecords #6()
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.KeyedPositions #1()
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.MapMsg #3()
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.NewFold #4(unionName: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.NewKindTable #9(tableName: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.NewProjections #5(unionName: System.String, fieldNames: Microsoft.FSharp.Collections.FSharpList`1<System.String>)
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.NewSlotsOf #2(typeName: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.SpecDecoders #8()
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.StructuralAccess #0()
+union-case Fuaran.Core.Idl.Codegen.Types.Derivation.VocabularyConstants #7()
+union-case Fuaran.Core.Idl.Codegen.Types.FSharpConsequence.ExhaustiveMatch #1()
+union-case Fuaran.Core.Idl.Codegen.Types.FSharpConsequence.FullLiteralConstruction #0()
+union-case Fuaran.Core.Idl.Codegen.Types.FSharpConsequence.GeneratedShapeUnreadable #5()
+union-case Fuaran.Core.Idl.Codegen.Types.FSharpConsequence.NoGeneratedShapeChange #4()
+union-case Fuaran.Core.Idl.Codegen.Types.FSharpConsequence.StalePackageSlot #3()
+union-case Fuaran.Core.Idl.Codegen.Types.FSharpConsequence.TypeNameReference #2()
+union-case Fuaran.Core.Idl.Codegen.Types.HostRole.CodecHost #0()
+union-case Fuaran.Core.Idl.Codegen.Types.HostRole.RenderProjection #1()
+union-case Fuaran.Core.Idl.Codegen.Types.KindTable.NewBool #1(rows: Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, System.Boolean>>)
+union-case Fuaran.Core.Idl.Codegen.Types.KindTable.NewEnum #4(enumName: System.String, rows: Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, System.String>>)
+union-case Fuaran.Core.Idl.Codegen.Types.KindTable.NewOptionalField #2(rows: Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, Microsoft.FSharp.Core.FSharpOption`1<System.String>>>)
+union-case Fuaran.Core.Idl.Codegen.Types.KindTable.NewText #0(rows: Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, System.String>>)
+union-case Fuaran.Core.Idl.Codegen.Types.KindTable.NewTexts #3(rows: Microsoft.FSharp.Collections.FSharpList`1<System.Tuple`2<System.String, Microsoft.FSharp.Collections.FSharpList`1<System.String>>>)
+union-case Fuaran.Core.Idl.Codegen.Types.MethodPromise.NewDestination #0(before: System.Boolean, after: System.Boolean)
+union-case Fuaran.Core.Idl.Codegen.Types.MethodPromise.NewIdempotent #1(before: System.Boolean, after: System.Boolean)
+union-case Fuaran.Core.Idl.Codegen.Types.MethodPromise.NewRateLimit #3(before: Microsoft.FSharp.Core.FSharpOption`1<System.Tuple`2<System.Int32, System.Int32>>, after: Microsoft.FSharp.Core.FSharpOption`1<System.Tuple`2<System.Int32, System.Int32>>)
+union-case Fuaran.Core.Idl.Codegen.Types.MethodPromise.NewReadPolicy #2(before: System.String, after: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.MethodPromise.NewRecord #4(before: System.Tuple`2<System.Boolean, System.Boolean>, after: System.Tuple`2<System.Boolean, System.Boolean>)
+union-case Fuaran.Core.Idl.Codegen.Types.Owner.NewOKind #0(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Owner.NewOOp #1(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Owner.NewORecord #3(name: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Owner.NewOUnionCase #2(union: System.String, case: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.Owner.ONodeEnvelope #4()
+union-case Fuaran.Core.Idl.Codegen.Types.PresenceSnap.HostOnly #3()
+union-case Fuaran.Core.Idl.Codegen.Types.PresenceSnap.NewOmitDefault #2(value: Microsoft.FSharp.Core.FSharpOption`1<Fuaran.Core.JVal>)
+union-case Fuaran.Core.Idl.Codegen.Types.PresenceSnap.NewUnrecognised #4(tag: System.String)
+union-case Fuaran.Core.Idl.Codegen.Types.PresenceSnap.Optional #1()
+union-case Fuaran.Core.Idl.Codegen.Types.PresenceSnap.Required #0()
+union-case Fuaran.Core.Idl.Codegen.Types.Severity.Additive #0()
+union-case Fuaran.Core.Idl.Codegen.Types.Severity.BreakingForEmitters #1()
+union-case Fuaran.Core.Idl.Codegen.Types.Severity.BreakingWire #2()
+union-case Fuaran.Core.Idl.Codegen.Types.Severity.HostSurfaceOnly #3()
+union-case Fuaran.Core.Idl.Codegen.Types.Severity.Unclassifiable #4()
+union-case Fuaran.Core.Idl.Codegen.Types.Strength.Check #1()
+union-case Fuaran.Core.Idl.Codegen.Types.Strength.NotBound #2()
+union-case Fuaran.Core.Idl.Codegen.Types.Strength.Required #0()
+union-case Fuaran.Core.Idl.Codegen.Types.VerdictClass.Additive #2()
+union-case Fuaran.Core.Idl.Codegen.Types.VerdictClass.Breaking #3()
+union-case Fuaran.Core.Idl.Codegen.Types.VerdictClass.HostSurface #1()
+union-case Fuaran.Core.Idl.Codegen.Types.VerdictClass.Unchanged #0()
+union-case Fuaran.Core.Idl.Codegen.Types.VerdictClass.Undecided #4()
+union-case Fuaran.Core.Idl.CodegenError.NewMultiChildFieldKind #1(kindTag: System.String)
+union-case Fuaran.Core.Idl.CodegenError.NewRequiredEnvelopeField #4(field: System.String, ty: Fuaran.Core.Idl.IdlType, alternative: System.String)
+union-case Fuaran.Core.Idl.CodegenError.NewUndeclaredHardenToken #3(member_: System.String, needed: System.String)
+union-case Fuaran.Core.Idl.CodegenError.NewUnmodellableInFStar #2(construct: System.String, where: System.String)
+union-case Fuaran.Core.Idl.CodegenError.NewUnsupportedConstruct #5(construct: System.String, principle: System.String, alternative: System.String)
+union-case Fuaran.Core.Idl.CodegenError.NewUnsupportedDefault #0(ty: Fuaran.Core.Idl.IdlType, value: Fuaran.Core.Idl.IdlValue)
+union-case Fuaran.Core.Idl.Trust+CustomGate.Allowed #0()
+union-case Fuaran.Core.Idl.Trust+CustomGate.NewInertPlaceholder #1(reason: System.String)

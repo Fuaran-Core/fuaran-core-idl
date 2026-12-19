@@ -1,0 +1,156 @@
+name: publish-packages
+
+# Released distribution channel for Fuaran.Core.Idl, Fuaran.Core.Idl.Codegen, and Fuaran.Core.Idl.Cli:
+# public nuget.org via Trusted Publishing (OIDC). Before pushing the first v* tag, register the
+# nuget.org Trusted Publishing policy for Fuaran-Core/fuaran-core-idl under publish-packages.yml.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse a ref that is not the tag for <Version>
+        shell: pwsh
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:REF_TYPE -ne 'tag') {
+              throw "publish runs on a tag; this run is on $($env:REF_TYPE) '$($env:REF_NAME)'. Push vX.Y.Z, or pick that tag when dispatching."
+          }
+          $node = Select-Xml -Path Directory.Build.props -XPath '//PropertyGroup/Version' | Select-Object -First 1
+          if ($null -eq $node) { throw 'Directory.Build.props declares no <Version>.' }
+          $version = $node.Node.InnerText.Trim()
+          $expected = "v$version"
+          if ($env:REF_NAME -ne $expected) {
+              throw "tag '$($env:REF_NAME)' does not equal the standing <Version> ($version): expected '$expected'. Nothing was packed."
+          }
+          Write-Host "tag $($env:REF_NAME) names <Version> $version"
+
+  proofs:
+    needs: tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Read the corpus pin (copies.json `corpus`)
+        id: corpus-pin
+        shell: pwsh
+        run: ./.github/scripts/corpus-pin.ps1
+
+      - name: Check out the wire-format conformance corpus at the pin
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.corpus-pin.outputs.repository }}
+          ref: ${{ steps.corpus-pin.outputs.sha }}
+          path: wire-format-fixtures
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Cache the pinned F* release
+        uses: actions/cache@v4
+        with:
+          path: proofs/.fstar
+          key: fstar-${{ runner.os }}-${{ hashFiles('proofs/proofs-kit.json') }}
+
+      - name: Proof leg (./proofs/check.ps1 -Runs 3 -Strict)
+        shell: pwsh
+        env:
+          FUARAN_CORE_CORPUS_FRESHNESS: "1"
+          FUARAN_CORE_CORPUS_DIR: ${{ github.workspace }}/wire-format-fixtures
+        run: ./proofs/check.ps1 -Runs 3 -Strict
+
+  publish:
+    needs: [tag, proofs]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Read the corpus pin (copies.json `corpus`)
+        id: corpus-pin
+        shell: pwsh
+        run: ./.github/scripts/corpus-pin.ps1
+
+      - name: Check out the wire-format conformance corpus at the pin
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.corpus-pin.outputs.repository }}
+          ref: ${{ steps.corpus-pin.outputs.sha }}
+          path: wire-format-fixtures
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the pinned TypeScript compiler (outside the tree)
+        shell: bash
+        run: |
+          npm install --no-save --no-fund --no-audit --prefix "$RUNNER_TEMP/tsc" typescript@5.9.3
+          echo "FUARAN_CORE_TSC=$RUNNER_TEMP/tsc/node_modules/typescript/lib/tsc.js" >> "$GITHUB_ENV"
+
+      - name: Verify the Release build (./verify.ps1 -Configuration Release -SkipProofs)
+        shell: pwsh
+        env:
+          FUARAN_CORE_CORPUS_FRESHNESS: "1"
+          FUARAN_CORE_CORPUS_DIR: ${{ github.workspace }}/wire-format-fixtures
+        run: ./verify.ps1 -Configuration Release -SkipProofs
+
+      - name: Pack what was verified (all three packable src projects, --no-build)
+        run: dotnet pack Fuaran.Core.Idl.slnx -c Release --no-build -o "${{ runner.temp }}/nupkgs" --nologo -m:1 -nr:false -p:UseSharedCompilation=false
+
+      - name: NuGet login (OIDC -> temp API key)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ajwillshire
+
+      - name: Push packages to nuget.org
+        shell: bash
+        run: >
+          dotnet nuget push "${{ runner.temp }}/nupkgs/*.nupkg"
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          --skip-duplicate
+          2>&1 | tee "${{ runner.temp }}/push-packages.log"
+
+      - name: Push symbol packages to nuget.org
+        run: >
+          dotnet nuget push "${{ runner.temp }}/nupkgs/*.snupkg"
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          --skip-duplicate
+
+      - name: Probe nuget.org for every packed id at <Version>
+        shell: pwsh
+        run: ./.github/scripts/probe-registry.ps1 -PackagesDir "${{ runner.temp }}/nupkgs" -PushLog "${{ runner.temp }}/push-packages.log"

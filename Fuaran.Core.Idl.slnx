@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fuaran.Core.Idl/Fuaran.Core.Idl.fsproj" />
+    <Project Path="src/Fuaran.Core.Idl.Codegen/Fuaran.Core.Idl.Codegen.fsproj" />
+    <Project Path="src/Fuaran.Core.Idl.Cli/Fuaran.Core.Idl.Cli.fsproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fuaran.Core.Idl.Tests/Fuaran.Core.Idl.Tests.fsproj" />
+  </Folder>
+</Solution>

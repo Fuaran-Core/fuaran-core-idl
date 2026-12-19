@@ -1,0 +1,202 @@
+{
+  "kind": "proofs",
+  "subject": "Fuaran.Core.Idl",
+  "$comment": "The repository's claims ladder, as data: what is proved, what is tested, what is assumed, and what is policy across the generated F* vocabulary models and the IDL engine.",
+  "claims": [
+    {
+      "id": "reference-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the reference vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers the generated F* model `proofs/Vocabulary.fst` over `WireDecode.fst`; `Measure` (numeric float default) is outside the opaque numeric carrier boundary and is certified by the multi-host conformance suites.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/VocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "doc-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the flat-envelope document vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/DocVocabulary.fst` under non-default flat node envelope and bare-string discriminator.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/DocVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "score-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the third-domain score vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/ScoreVocabulary.fst`, including marker (field-less) kinds and declaration-ordered wire keys.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/ScoreVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "contract-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled argument and result record projected from the `orders` contract encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/ContractVocabulary.fst` derived via `FStarTarget.contractTypes`.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/ContractVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "layout-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the inline-declaration layout vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/LayoutVocabulary.fst` over inline records and presence-keyed unions.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/LayoutVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "layout-holders-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the inline-declaration holders vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/LayoutHoldersVocabulary.fst` over nested inline holders and synthesised presence keys.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/LayoutHoldersVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "parameterised-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the parameterised-record vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/ParameterisedVocabulary.fst` over instantiated generic records.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/ParameterisedVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "parameterised-flat-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the parameterised-record vocabulary under flat node envelope encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/ParameterisedFlatVocabulary.fst` under flat wire envelope.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/ParameterisedFlatVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "canonical-form-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the canonical-form law vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/CanonicalFormVocabulary.fst` over member/enum aliases, presence conditions, and synthesised union keys.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/CanonicalFormVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "canonical-form-hosts-vocabulary-roundtrip-and-totality",
+      "level": "proved",
+      "statement": "Every modelled value of the canonical-form hosts vocabulary encodes and decodes back to `Ok x` (`rt_node`), and `dec_node` terminates totally on every input `jval` (`dec_node_total`).",
+      "boundary": "Covers `proofs/CanonicalFormHostsVocabulary.fst` across all canonical-form host shapes.",
+      "evidence": {
+        "theorem": "rt_node",
+        "supporting": [
+          "dec_node_total"
+        ],
+        "model": "proofs/CanonicalFormHostsVocabularyProofs.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "vocabulary-models-held-to-fresh-generation",
+      "level": "tested",
+      "statement": "Every committed `proofs/<M>.fst` and `<M>Proofs.fst` across the certification set is byte-identical to a fresh generation by `Fuaran.Core.Idl.Codegen`'s `FStarTarget` from its fixture vocabulary, and `VocabularyVectors.fst` normalises the interpreter's canonical outputs in F*.",
+      "boundary": "Holds the committed `.fst` artefacts to `FStarTarget` emission; cold SMT verification of the `.fst` modules runs in `proofs/check.ps1`.",
+      "evidence": {
+        "family": "Proofs.Vocabulary",
+        "cases": [
+          "every committed proofs/<M>.fst and <M>Proofs.fst IS a fresh generation from its certification vocabulary"
+        ],
+        "host": "tests/Fuaran.Core.Idl.Tests/IdlFStarTargetTests.fs",
+        "model": "proofs/VocabularyProofs.fst"
+      }
+    },
+    {
+      "id": "ladder-holds-to-the-tree",
+      "level": "tested",
+      "statement": "This claims ladder (`proofs.json`) is checked against the repository tree: every `proved` row's theorem and supporting declarations exist in a model on the roster in `proofs/modules.json`, every generated `*Proofs` model on the roster is named by a `proved` row, every `tested` row's cases exist in its family, every `assumed` row states its assumption, class, and closure, and every named file exists, with eight go-red mutation cases.",
+      "boundary": "Checks structural alignment between `proofs.json` and the repository tree; prose accuracy remains a human review responsibility.",
+      "evidence": {
+        "family": "Proofs.Ladder",
+        "cases": [
+          "Proofs.Ladder: proofs.json agrees with this tree",
+          "Proofs.Ladder go-red: a theorem that is not declared is refused",
+          "Proofs.Ladder go-red: a level outside the closed set is refused",
+          "Proofs.Ladder go-red: a case the family does not hold is refused",
+          "Proofs.Ladder go-red: a family this tree does not hold is refused",
+          "Proofs.Ladder go-red: a model off the roster is refused",
+          "Proofs.Ladder go-red: an assumption with no class is refused",
+          "Proofs.Ladder go-red: a document that does not exist is refused",
+          "Proofs.Ladder go-red: an empty boundary is refused"
+        ],
+        "host": "tests/Fuaran.Core.Idl.Tests/ProofsLadderTests.fs"
+      }
+    },
+    {
+      "id": "prover-and-compilers-trusted",
+      "level": "assumed",
+      "statement": "Every proved row relies on the pinned F* prover, Z3, the F# compiler, and Node/TypeScript runtimes preserving program semantics.",
+      "boundary": "No machine check inside this repository proves F*, Z3, or compiler implementation correctness.",
+      "class": "premise",
+      "closes": "permanent",
+      "evidence": {
+        "assumption": "the pinned F* prover, Z3, the F# compiler, and Node preserve program semantics"
+      }
+    },
+    {
+      "id": "standalone-version-line-and-public-substrate-pin",
+      "level": "policy",
+      "statement": "`Fuaran.Core.Idl`, `Fuaran.Core.Idl.Codegen`, and `Fuaran.Core.Idl.Cli` ship on their own version line starting at `0.49.0` (one minor above `Fuaran-Core`'s last IDL emission `0.48.0`) and depend solely on public `Fuaran.Core.*` packages from `nuget.org`.",
+      "boundary": "Recorded in `docs/decisions/0001-repository-cut.md` and `STABILITY.md`.",
+      "evidence": {
+        "document": "docs/decisions/0001-repository-cut.md"
+      }
+    }
+  ]
+}

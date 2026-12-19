@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }}, ${{ matrix.configuration }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        configuration: [Debug, Release]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Read the corpus pin (copies.json `corpus`)
+        id: corpus-pin
+        shell: pwsh
+        run: ./.github/scripts/corpus-pin.ps1
+
+      - name: Check out the wire-format conformance corpus at the pin
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.corpus-pin.outputs.repository }}
+          ref: ${{ steps.corpus-pin.outputs.sha }}
+          path: wire-format-fixtures
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the pinned TypeScript compiler (outside the tree)
+        shell: pwsh
+        run: |
+          $tscPrefix = Join-Path $env:RUNNER_TEMP 'tsc'
+          npm install --no-save --no-fund --no-audit --prefix $tscPrefix typescript@5.9.3
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $tscJs = Join-Path $tscPrefix 'node_modules/typescript/lib/tsc.js'
+          "FUARAN_CORE_TSC=$tscJs" | Add-Content -Path $env:GITHUB_ENV -Encoding utf8
+
+      - name: Verify (./verify.ps1 -Configuration ${{ matrix.configuration }} -SkipProofs)
+        shell: pwsh
+        env:
+          FUARAN_CORE_CORPUS_FRESHNESS: "1"
+          FUARAN_CORE_CORPUS_DIR: ${{ github.workspace }}/wire-format-fixtures
+        run: ./verify.ps1 -Configuration ${{ matrix.configuration }} -SkipProofs
+
+  proofs:
+    name: proofs (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore tools
+        run: dotnet tool restore
+
+      - name: Cache the pinned F* release
+        uses: actions/cache@v4
+        with:
+          path: proofs/.fstar
+          key: fstar-${{ runner.os }}-${{ hashFiles('proofs/proofs-kit.json') }}
+
+      - name: Proof leg (./proofs/check.ps1 -Runs 3 -Strict)
+        shell: pwsh
+        run: ./proofs/check.ps1 -Runs 3 -Strict

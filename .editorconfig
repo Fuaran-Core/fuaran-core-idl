@@ -1,0 +1,7 @@
+root = true
+
+# Line endings are LF everywhere — on disk as well as in the git index.
+# Fantomas resolves its output line ending from EditorConfig and falls back to the platform's
+# without it; deliberately just the one setting so Fantomas defaults govern formatting.
+[*]
+end_of_line = lf

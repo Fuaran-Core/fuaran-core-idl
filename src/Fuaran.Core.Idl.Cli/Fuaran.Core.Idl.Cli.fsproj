@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>true</IsPackable>
+    <FuaranDotNetOnly>true</FuaranDotNetOnly>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>fuaran-core-idl</ToolCommandName>
+    <PackageId>Fuaran.Core.Idl.Cli</PackageId>
+    <Description>Fuaran.Core.Idl.Cli — the IDL stability classifier as a command (`fuaran-core-idl`). Classifies the delta between two `idl.json` revisions: the wire severity per changed member with the reason it applies, the wire-profile evolution, and the F# consequence classes a consumer compiled against the generated structural layer meets. Exits 0 / 3 / 4 for absorbable / breaking / undecided, or asserts a declared class with `--expect`; `spike-proposal` prices a vocabulary-change proposal against a vocabulary. .NET-only and build-time; the classification it prints lives in Fuaran.Core.Idl.Codegen.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Remove="$(MSBuildProjectFile)" />
+    <Content Remove="*.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ProposalSpike.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Fuaran.Core.Idl.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Fuaran.Core.Idl.Codegen\Fuaran.Core.Idl.Codegen.fsproj" />
+    <ProjectReference Include="..\Fuaran.Core.Idl\Fuaran.Core.Idl.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FSharp.Core" />
+    <PackageReference Include="Fuaran.Core.Wire" />
+  </ItemGroup>
+</Project>

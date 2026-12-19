@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <FuaranCoreVersion>0.48.0</FuaranCoreVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="FSharp.Core" Version="$(FSharpCoreVersion)" />
+    <PackageVersion Include="Fuaran.Core.Wire" Version="$(FuaranCoreVersion)" />
+    <PackageVersion Include="Fuaran.Core.Function" Version="$(FuaranCoreVersion)" />
+    <!-- Test-only packages -->
+    <PackageVersion Include="Fuaran.Core.Conformance" Version="$(FuaranCoreVersion)" />
+    <PackageVersion Include="Expecto" Version="9.0.4" />
+    <PackageVersion Include="JsonSchema.Net" Version="9.2.1" />
+  </ItemGroup>
+</Project>

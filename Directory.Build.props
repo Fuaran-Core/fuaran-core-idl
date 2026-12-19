@@ -1,0 +1,56 @@
+<Project>
+  <PropertyGroup>
+    <!-- Central package versions (Directory.Packages.props) for every project of this repository except a generated
+         proof oracle (Custard), whose project file carries its own FSharp.Core reference byte for byte. -->
+    <ManagePackageVersionsCentrally Condition="'$(MSBuildProjectName)' != 'Custard'">true</ManagePackageVersionsCentrally>
+    <FSharpCoreVersion>10.1.300</FSharpCoreVersion>
+    <FSharpCoreImplicitPackageVersion Condition="'$(MSBuildProjectName)' == 'Custard'">$(FSharpCoreVersion)</FSharpCoreImplicitPackageVersion>
+    <IsPackable Condition="'$(MSBuildProjectName)' == 'Custard'">false</IsPackable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Incomplete matches over closed unions (FS0025), uppercase pattern identifiers binding variables (FS0049),
+         and unreachable match rules (FS0026) are errors across all repository projects. -->
+    <WarningsAsErrors Condition="'$(MSBuildProjectName)' != 'Custard'">$(WarningsAsErrors);FS0025;FS0049;FS0026</WarningsAsErrors>
+    <WarnOn>3390;$(WarnOn)</WarnOn>
+    <LangVersion>latest</LangVersion>
+    <!-- Next minor above Fuaran-Core's last IDL emission (0.48.0), so package version floors never move backwards. -->
+    <Version>0.49.0</Version>
+    <Authors>Andrew J. Willshire</Authors>
+    <Company>Diametrical Ltd</Company>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Copyright>Copyright 2026 Diametrical Ltd</Copyright>
+    <PackageProjectUrl>https://github.com/Fuaran-Core/fuaran-core-idl</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Fuaran-Core/fuaran-core-idl</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>fuaran;idl;codegen;schema;wire;conformance;fsharp;fable</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <FuaranStabilityRecord>docs/releases/README.md</FuaranStabilityRecord>
+    <FuaranRestorePath>public</FuaranRestorePath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true' Or '$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$([System.IO.Path]::GetFileName($([System.IO.Path]::GetDirectoryName($(MSBuildProjectDirectory)))))' == 'src'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
+  <!-- Fable source distribution: a packable Fable-clean project ships its source and project file under fable/
+       (forward slash) in the package, while .NET-only build-time packages set FuaranDotNetOnly and ship none. -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true' And '$(MSBuildProjectExtension)' == '.fsproj' And '$(FuaranDotNetOnly)' != 'true'">
+    <Content Include="$(MSBuildProjectFile)" PackagePath="fable/" />
+    <Content Include="*.fs" PackagePath="fable/" />
+  </ItemGroup>
+</Project>

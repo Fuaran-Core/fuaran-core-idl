@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <FuaranDotNetOnly>true</FuaranDotNetOnly>
+    <PackageId>Fuaran.Core.Idl.Codegen</PackageId>
+    <Description>Fuaran.Core.Idl.Codegen — the generation half of the IDL engine: the F# structural-layer emitter with its declared-support channel (docs, splices, host projections), the TypeScript encoder backend, the JSON-schema emitter, the scaffold writer, the codegen trust boundary (allowlisted `Custom` resolution, sanitisation applied before emission), and the stability diff classifier over two `idl.json` revisions. Build-time only and .NET-only — it emits source, so its contract is the shape of what it emits; the model, codec and sampler it reads ship separately as Fuaran.Core.Idl. FSharp.Core + Fuaran.Core.Idl + Fuaran.Core.Wire only.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Remove="$(MSBuildProjectFile)" />
+    <Content Remove="*.fs" />
+    <Content Remove="Emit/*.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Lookup.fs" />
+    <Compile Include="Types/Support.fs" />
+    <Compile Include="Types/Derivation.fs" />
+    <Compile Include="Types/FStar.fs" />
+    <Compile Include="Types/Snapshot.fs" />
+    <Compile Include="Types/Change.fs" />
+    <Compile Include="Types/Roster.fs" />
+    <Compile Include="Emit/Core.fs" />
+    <Compile Include="Emit/Annotations.fs" />
+    <Compile Include="Emit/Decl.fs" />
+    <Compile Include="Emit/Printer.fs" />
+    <Compile Include="Emit/Template.fs" />
+    <Compile Include="Emit/DeriveTraversal.fs" />
+    <Compile Include="Emit/FSharpTypes.fs" />
+    <Compile Include="Emit/FSharpDefaults.fs" />
+    <Compile Include="Emit/FSharpDerive.fs" />
+    <Compile Include="Emit/FSharpCanonicalForm.fs" />
+    <Compile Include="Emit/FSharpWitness.fs" />
+    <Compile Include="Emit/FSharpEncode.fs" />
+    <Compile Include="Emit/FSharpDecode.fs" />
+    <Compile Include="Emit/FSharpInline.fs" />
+    <Compile Include="Emit/FSharpCodec.fs" />
+    <Compile Include="Emit/FSharpCodecOnly.fs" />
+    <Compile Include="Emit/JsonSchema.fs" />
+    <Compile Include="Emit/TypeScriptCodec.fs" />
+    <Compile Include="Emit/TypeScriptDeclarations.fs" />
+    <Compile Include="Emit/TypeScriptDerived.fs" />
+    <Compile Include="Emit/Scaffold.fs" />
+    <Compile Include="Gen.fs" />
+    <Compile Include="SupportArtifact.fs" />
+    <Compile Include="Diff/Snapshot.fs" />
+    <Compile Include="Diff/Instances.fs" />
+    <Compile Include="Diff/Rules.fs" />
+    <Compile Include="Diff/Changes.fs" />
+    <Compile Include="Diff/Verdict.fs" />
+    <Compile Include="Diff/Obligations.fs" />
+    <Compile Include="Diff/Report.fs" />
+    <Compile Include="Diff.fs" />
+    <Compile Include="Trust.fs" />
+    <Compile Include="FStar/Model.fs" />
+    <Compile Include="FStar/Vocabulary.fs" />
+    <Compile Include="FStar/Proofs.fs" />
+    <Compile Include="FStar/Vectors.fs" />
+    <Compile Include="FStar.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Templates/*" LogicalName="Templates/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Fuaran.Core.Idl.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Fuaran.Core.Idl\Fuaran.Core.Idl.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FSharp.Core" />
+    <PackageReference Include="Fuaran.Core.Wire" />
+  </ItemGroup>
+</Project>

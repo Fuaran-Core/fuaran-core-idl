@@ -1,0 +1,20 @@
+# Auto-generated F# is emitted by Fuaran.Core.Idl.Gen — do not reformat it; the
+# generator's output is the source of truth and a drift guard keeps it in sync.
+tests/Fuaran.Core.Idl.Tests/MiniGenerated.fs
+tests/Fuaran.Core.Idl.Tests/DocGenerated.fs
+tests/Fuaran.Core.Idl.Tests/DocAnnotatedGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ScoreGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ReferenceGenerated.fs
+tests/Fuaran.Core.Idl.Tests/DecodeVectorsGenerated.fs
+tests/Fuaran.Core.Idl.Tests/RefusalCornersGenerated.fs
+tests/Fuaran.Core.Idl.Tests/CanonicalFormGenerated.fs
+tests/Fuaran.Core.Idl.Tests/DeriveGenerated.fs
+tests/Fuaran.Core.Idl.Tests/SpecDecodersGenerated.fs
+tests/Fuaran.Core.Idl.Tests/LayoutGenerated.fs
+tests/Fuaran.Core.Idl.Tests/LayoutDerivedGenerated.fs
+tests/Fuaran.Core.Idl.Tests/LayoutCodecGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ParameterisedRecordsGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ParameterisedRecordsFlatGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ParameterisedRecordsDerivedGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ParameterisedRecordsCodecGenerated.fs
+tests/Fuaran.Core.Idl.Tests/ParameterisedRecordsDefaultsGenerated.fs

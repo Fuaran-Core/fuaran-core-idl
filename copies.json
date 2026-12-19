@@ -1,0 +1,12 @@
+{
+  "kind": "copies",
+  "producer": "fuaran-core-idl",
+  "corpus": {
+    "repository": "fuaran-ui/fuaran-ui-specification",
+    "sha": "0442d989d4542f991693107c644ab6b7f74a569f",
+    "date": "2026-12-15",
+    "reason": "Pinned wire-format conformance corpus revision matching the extracted IDL conformance vectors and schema baselines."
+  },
+  "$note": "The proof kit arrives as one release asset pinned by sha256 in proofs/proofs-kit.json and verified before the leg runs; no kit file or model is copied here. Shared corpus copy records transfer from Fuaran-Core when the upstream IDL strand is retired so two producers never declare one copy simultaneously.",
+  "records": []
+}
