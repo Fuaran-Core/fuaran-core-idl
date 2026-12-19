@@ -28,7 +28,29 @@
       "budgetSeconds": 20,
       "measuredSeconds": 1,
       "fastestSeconds": 0,
-      "note": "Kit shared twin record and twins_hold helper opened by WireDecode (resolved read-only from the pinned proofs-kit asset)."
+      "note": "Kit shared twin record and twins_hold helper opened by WireDecode, Limits, ListAlgebra, and GrammarSoundness (resolved read-only from the pinned proofs-kit asset)."
+    },
+    {
+      "module": "Limits",
+      "kind": "proofOnly",
+      "opens": [
+        "Twin"
+      ],
+      "budgetSeconds": 20,
+      "measuredSeconds": 1,
+      "fastestSeconds": 0,
+      "note": "Kit resource-limit constants (max_node_depth = 24) opened by GrammarSoundness (resolved read-only from the pinned proofs-kit asset)."
+    },
+    {
+      "module": "ListAlgebra",
+      "kind": "proofOnly",
+      "opens": [
+        "Twin"
+      ],
+      "budgetSeconds": 20,
+      "measuredSeconds": 2,
+      "fastestSeconds": 0,
+      "note": "Kit Prims-only list algebra (mem, distinct, app) opened by GrammarSoundness (resolved read-only from the pinned proofs-kit asset)."
     },
     {
       "module": "WireDecode",
@@ -290,6 +312,20 @@
       "measuredSeconds": 6,
       "fastestSeconds": 2,
       "note": "Generated normalisation facts tying the F* models' decode/encode outputs to the interpreter's canonical certification vectors."
+    },
+    {
+      "module": "GrammarSoundness",
+      "kind": "proofOnly",
+      "opens": [
+        "Twin",
+        "Limits",
+        "ListAlgebra",
+        "WireDecode"
+      ],
+      "budgetSeconds": 40,
+      "measuredSeconds": 5,
+      "fastestSeconds": 1,
+      "note": "Constrained-decoding bounded-depth grammar soundness (grammar_accepts_implies_wire_decode_ok) and runtime symbol-table narrowing soundness (symbol_binding_soundness) over WireDecode and Limits."
     }
   ]
 }

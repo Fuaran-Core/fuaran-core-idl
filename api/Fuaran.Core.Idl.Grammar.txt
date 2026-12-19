@@ -1,0 +1,112 @@
+# Fuaran.Core.Idl.Grammar — public contract surface (Revision 183).
+# GENERATED from the built assembly's IL metadata. Do not hand-edit: regenerate with
+#   CORE_APPROVE_API=1 dotnet run --project tests/Fuaran.Core.Idl.Tests
+# and stage the baselines you meant to move BY NAME — the switch rewrites them all.
+# One ordinal-sorted line per externally-visible type, member, record field and union case.
+# See STABILITY.md "Public-surface baselines" for what each move class means.
+attribute Fuaran.Core.Idl.Grammar.Grammar RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.GrammarError RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.GrammarErrorModule RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.GrammarOptionsModule RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.GrammarRoot RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.SymbolScope RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.SymbolTableModule RequireQualifiedAccess
+attribute Fuaran.Core.Idl.Grammar.WhitespaceMode RequireQualifiedAccess
+ctor Fuaran.Core.Idl.Grammar.GrammarOptions..ctor(System.Int32, Fuaran.Core.Idl.Grammar.GrammarRoot, Fuaran.Core.Idl.Grammar.SymbolTable, Fuaran.Core.Idl.Grammar.WhitespaceMode)
+ctor Fuaran.Core.Idl.Grammar.RecognitionFailure..ctor(System.Int32, System.String)
+ctor Fuaran.Core.Idl.Grammar.SymbolTable..ctor(Microsoft.FSharp.Collections.FSharpMap`2<Fuaran.Core.Idl.Grammar.SymbolScope, Microsoft.FSharp.Collections.FSharpList`1<System.String>>)
+field Fuaran.Core.Idl.Grammar.Grammar.defaultMaxDepth : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarError+Tags.IllFormedSymbol : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarError+Tags.InvalidMaxDepth : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarError+Tags.TypeApplicationFault : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarError+Tags.UndeclaredSymbol : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarError+Tags.Uninhabitable : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarError+Tags.UnknownReference : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarRoot+Tags.Kind : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarRoot+Tags.MethodArguments : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarRoot+Tags.Node : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarRoot+Tags.Op : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.GrammarRoot+Tags.Type : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.SymbolScope+Tags.AnyField : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.SymbolScope+Tags.EnumCases : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.SymbolScope+Tags.Field : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.SymbolScope+Tags.Kinds : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.SymbolScope+Tags.Ops : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.SymbolScope+Tags.UnionCases : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.WhitespaceMode+Tags.Compact : System.Int32 (literal)
+field Fuaran.Core.Idl.Grammar.WhitespaceMode+Tags.StandardJson : System.Int32 (literal)
+method Fuaran.Core.Idl.Grammar.Grammar.accepts(Fuaran.Core.Idl.Grammar.CompiledGrammar, System.String) : System.Boolean
+method Fuaran.Core.Idl.Grammar.Grammar.compile(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.Grammar.GrammarOptions) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.Idl.Grammar.CompiledGrammar, Fuaran.Core.Idl.Grammar.GrammarError>
+method Fuaran.Core.Idl.Grammar.Grammar.recognize(Fuaran.Core.Idl.Grammar.CompiledGrammar, System.String) : Microsoft.FSharp.Core.FSharpResult`2<Microsoft.FSharp.Core.Unit, Fuaran.Core.Idl.Grammar.RecognitionFailure>
+method Fuaran.Core.Idl.Grammar.Grammar.toGbnf(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.Grammar.GrammarOptions) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.Grammar.GrammarError>
+method Fuaran.Core.Idl.Grammar.Grammar.toLlGuidance(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.Grammar.GrammarOptions) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.Grammar.GrammarError>
+method Fuaran.Core.Idl.Grammar.Grammar.toStrictJsonSchema(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.Grammar.GrammarOptions) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.Grammar.GrammarError>
+method Fuaran.Core.Idl.Grammar.Grammar.toStrictJsonSchemaJson(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.Grammar.GrammarOptions) : Microsoft.FSharp.Core.FSharpResult`2<Fuaran.Core.JVal, Fuaran.Core.Idl.Grammar.GrammarError>
+method Fuaran.Core.Idl.Grammar.Grammar.toXGrammar(Fuaran.Core.Idl.CheckedIdl, Fuaran.Core.Idl.Grammar.GrammarOptions) : Microsoft.FSharp.Core.FSharpResult`2<System.String, Fuaran.Core.Idl.Grammar.GrammarError>
+method Fuaran.Core.Idl.Grammar.GrammarErrorModule.describe(Fuaran.Core.Idl.Grammar.GrammarError) : System.String
+method Fuaran.Core.Idl.Grammar.GrammarOptionsModule.forRoot(System.Int32, Fuaran.Core.Idl.Grammar.GrammarRoot) : Fuaran.Core.Idl.Grammar.GrammarOptions
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bind(Fuaran.Core.Idl.Grammar.SymbolScope, System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bindAnyField(System.String, System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bindEnum(System.String, System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bindField(System.String, System.String, System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bindKinds(System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bindOps(System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+method Fuaran.Core.Idl.Grammar.SymbolTableModule.bindUnionCases(System.String, System.Collections.Generic.IEnumerable`1<System.String>, Fuaran.Core.Idl.Grammar.SymbolTable) : Fuaran.Core.Idl.Grammar.SymbolTable
+property Fuaran.Core.Idl.Grammar.CompiledGrammar.DepthCap : System.Int32 { get }
+property Fuaran.Core.Idl.Grammar.CompiledGrammar.RuleCount : System.Int32 { get }
+property Fuaran.Core.Idl.Grammar.GrammarOptionsModule.defaults : Fuaran.Core.Idl.Grammar.GrammarOptions { get }
+property Fuaran.Core.Idl.Grammar.SymbolTableModule.empty : Fuaran.Core.Idl.Grammar.SymbolTable { get }
+record-field Fuaran.Core.Idl.Grammar.GrammarOptions.MaxDepth #0 : System.Int32
+record-field Fuaran.Core.Idl.Grammar.GrammarOptions.Root #1 : Fuaran.Core.Idl.Grammar.GrammarRoot
+record-field Fuaran.Core.Idl.Grammar.GrammarOptions.Symbols #2 : Fuaran.Core.Idl.Grammar.SymbolTable
+record-field Fuaran.Core.Idl.Grammar.GrammarOptions.Whitespace #3 : Fuaran.Core.Idl.Grammar.WhitespaceMode
+record-field Fuaran.Core.Idl.Grammar.RecognitionFailure.Offset #0 : System.Int32
+record-field Fuaran.Core.Idl.Grammar.RecognitionFailure.Reason #1 : System.String
+record-field Fuaran.Core.Idl.Grammar.SymbolTable.Entries #0 : Microsoft.FSharp.Collections.FSharpMap`2<Fuaran.Core.Idl.Grammar.SymbolScope, Microsoft.FSharp.Collections.FSharpList`1<System.String>>
+type Fuaran.Core.Idl.Grammar.CompiledGrammar (record)
+type Fuaran.Core.Idl.Grammar.Grammar (module)
+type Fuaran.Core.Idl.Grammar.GrammarError (union)
+type Fuaran.Core.Idl.Grammar.GrammarError+IllFormedSymbol (type)
+type Fuaran.Core.Idl.Grammar.GrammarError+InvalidMaxDepth (type)
+type Fuaran.Core.Idl.Grammar.GrammarError+Tags (type)
+type Fuaran.Core.Idl.Grammar.GrammarError+TypeApplicationFault (type)
+type Fuaran.Core.Idl.Grammar.GrammarError+UndeclaredSymbol (type)
+type Fuaran.Core.Idl.Grammar.GrammarError+Uninhabitable (type)
+type Fuaran.Core.Idl.Grammar.GrammarError+UnknownReference (type)
+type Fuaran.Core.Idl.Grammar.GrammarErrorModule (module)
+type Fuaran.Core.Idl.Grammar.GrammarOptions (record)
+type Fuaran.Core.Idl.Grammar.GrammarOptionsModule (module)
+type Fuaran.Core.Idl.Grammar.GrammarRoot (union)
+type Fuaran.Core.Idl.Grammar.GrammarRoot+MethodArguments (type)
+type Fuaran.Core.Idl.Grammar.GrammarRoot+Tags (type)
+type Fuaran.Core.Idl.Grammar.GrammarRoot+Type (type)
+type Fuaran.Core.Idl.Grammar.RecognitionFailure (record)
+type Fuaran.Core.Idl.Grammar.SymbolScope (union)
+type Fuaran.Core.Idl.Grammar.SymbolScope+AnyField (type)
+type Fuaran.Core.Idl.Grammar.SymbolScope+EnumCases (type)
+type Fuaran.Core.Idl.Grammar.SymbolScope+Field (type)
+type Fuaran.Core.Idl.Grammar.SymbolScope+Tags (type)
+type Fuaran.Core.Idl.Grammar.SymbolScope+UnionCases (type)
+type Fuaran.Core.Idl.Grammar.SymbolTable (record)
+type Fuaran.Core.Idl.Grammar.SymbolTableModule (module)
+type Fuaran.Core.Idl.Grammar.WhitespaceMode (union)
+type Fuaran.Core.Idl.Grammar.WhitespaceMode+Tags (type)
+union-case Fuaran.Core.Idl.Grammar.GrammarError.NewIllFormedSymbol #3(scope: System.String, detail: System.String)
+union-case Fuaran.Core.Idl.Grammar.GrammarError.NewInvalidMaxDepth #0(requested: System.Int32, maxSupported: System.Int32)
+union-case Fuaran.Core.Idl.Grammar.GrammarError.NewTypeApplicationFault #4(detail: System.String)
+union-case Fuaran.Core.Idl.Grammar.GrammarError.NewUndeclaredSymbol #2(scope: System.String, symbol: System.String)
+union-case Fuaran.Core.Idl.Grammar.GrammarError.NewUninhabitable #5(reason: System.String)
+union-case Fuaran.Core.Idl.Grammar.GrammarError.NewUnknownReference #1(what: System.String, name: System.String)
+union-case Fuaran.Core.Idl.Grammar.GrammarRoot.Kind #1()
+union-case Fuaran.Core.Idl.Grammar.GrammarRoot.NewMethodArguments #4(contractName: System.String, methodId: System.String)
+union-case Fuaran.Core.Idl.Grammar.GrammarRoot.NewType #3(target: Fuaran.Core.Idl.IdlType)
+union-case Fuaran.Core.Idl.Grammar.GrammarRoot.Node #0()
+union-case Fuaran.Core.Idl.Grammar.GrammarRoot.Op #2()
+union-case Fuaran.Core.Idl.Grammar.SymbolScope.Kinds #4()
+union-case Fuaran.Core.Idl.Grammar.SymbolScope.NewAnyField #1(field: System.String)
+union-case Fuaran.Core.Idl.Grammar.SymbolScope.NewEnumCases #2(enumName: System.String)
+union-case Fuaran.Core.Idl.Grammar.SymbolScope.NewField #0(owner: System.String, field: System.String)
+union-case Fuaran.Core.Idl.Grammar.SymbolScope.NewUnionCases #3(unionName: System.String)
+union-case Fuaran.Core.Idl.Grammar.SymbolScope.Ops #5()
+union-case Fuaran.Core.Idl.Grammar.WhitespaceMode.Compact #0()
+union-case Fuaran.Core.Idl.Grammar.WhitespaceMode.StandardJson #1()

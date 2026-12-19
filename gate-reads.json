@@ -8,6 +8,7 @@
   "builds": [
     "Fuaran.Core.Idl.slnx",
     "src/Fuaran.Core.Idl/Fuaran.Core.Idl.fsproj",
+    "src/Fuaran.Core.Idl.Grammar/Fuaran.Core.Idl.Grammar.fsproj",
     "src/Fuaran.Core.Idl.Codegen/Fuaran.Core.Idl.Codegen.fsproj",
     "src/Fuaran.Core.Idl.Cli/Fuaran.Core.Idl.Cli.fsproj",
     "tests/Fuaran.Core.Idl.Tests/Fuaran.Core.Idl.Tests.fsproj"

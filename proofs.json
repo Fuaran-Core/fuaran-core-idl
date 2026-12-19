@@ -190,10 +190,56 @@
       }
     },
     {
+      "id": "constrained-grammar-accepts-implies-wire-decode-ok",
+      "level": "proved",
+      "statement": "For every well-formed IDL vocabulary, every bounded recursion cap `1 <= max_d <= Limits.max_node_depth` (`24`), every runtime symbol table `sym`, and every well-formed target type `t`, any `jval` accepted by the compiled ordered closed-object grammar (`grammar_accepts (compile_grammar max_d sym v t) el`) decodes to `Ok dv` under `WireDecode` combinators with recursive node depth `<= max_d` and symbol-table adherence (`grammar_accepts_implies_wire_decode_ok`).",
+      "boundary": "Proved over `WireDecode.jval` structural trees and ordered property sequences in `proofs/GrammarSoundness.fst`; character-level JSON lexical tokenization and `.NET 10` / `Fable 5` emitter differential agreement are certified by `Grammar.Conformance`.",
+      "evidence": {
+        "theorem": "grammar_accepts_implies_wire_decode_ok",
+        "supporting": [
+          "grammar_sound_type",
+          "depth_zero_rejects_recursive_node"
+        ],
+        "model": "proofs/GrammarSoundness.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "constrained-grammar-symbol-binding-soundness",
+      "level": "proved",
+      "statement": "Constraining a symbol slot `TSymbol slot` by runtime symbol table `sym` produces `GEmpty` and admits zero inhabitants when `lookup_symbols slot sym == []`, and admits only `JStr s` with `ListAlgebra.mem s (lookup_symbols slot sym) == true` when populated (`symbol_binding_soundness`).",
+      "boundary": "Covers runtime symbol-table narrowing in `proofs/GrammarSoundness.fst` alongside `Fuaran.Core.Idl.Grammar.SymbolTable`.",
+      "evidence": {
+        "theorem": "symbol_binding_soundness",
+        "model": "proofs/GrammarSoundness.fst",
+        "prover": "proofs/proofs-kit.json"
+      }
+    },
+    {
+      "id": "constrained-grammar-multi-target-and-fable-conformance",
+      "level": "tested",
+      "statement": "`Fuaran.Core.Idl.Grammar` compiles recursive, symbol-bound, and multi-domain `CheckedIdl` vocabularies deterministically into acyclic strict JSON Schema, GBNF, XGrammar EBNF, and LLGuidance Lark-JSON grammars across `.NET 10` and `Fable 5 / Node 22`, enforcing depth caps `D in {1, 4, 24}`, canonical field order, and lexical wire boundaries.",
+      "boundary": "Tested via in-process CFG recognition, `JsonSchema.Net` Draft 2020-12 evaluation, `Fuaran.Core.Idl.Decode` round-trips, and live Fable 5 -> Node 22 differential execution.",
+      "evidence": {
+        "family": "Grammar.Conformance",
+        "cases": [
+          "depth bounds outside 1..24 and uninhabited infinite cycles fail closed",
+          "recursive sum and record types enforce exact depth caps D in {1, 4, 24}",
+          "runtime symbol-table binding narrows fields, enums, unions, and kinds and prunes or refuses empty symbol sets",
+          "canonical field-order enforcement under KeyOrder.Sorted and KeyOrder.Declared",
+          "negative rejection of malformed numbers, lone surrogates, trailing tokens, and unknown $type tags",
+          "Core, Program, and domain certification vocabularies emit valid GBNF, XGrammar, LLGuidance, and strict JSON Schema and accept sampled canonical nodes",
+          "Fable 5 + Node 22 differential: Fuaran.Core.Idl.Grammar transpiles cleanly and agrees byte-for-byte with .NET 10"
+        ],
+        "host": "tests/Fuaran.Core.Idl.Tests/IdlGrammarTests.fs",
+        "model": "proofs/GrammarSoundness.fst"
+      }
+    },
+    {
       "id": "standalone-version-line-and-public-substrate-pin",
       "level": "policy",
-      "statement": "`Fuaran.Core.Idl`, `Fuaran.Core.Idl.Codegen`, and `Fuaran.Core.Idl.Cli` ship on their own version line starting at `0.49.0` (one minor above `Fuaran-Core`'s last IDL emission `0.48.0`) and depend solely on public `Fuaran.Core.*` packages from `nuget.org`.",
-      "boundary": "Recorded in `docs/decisions/0001-repository-cut.md` and `STABILITY.md`.",
+      "statement": "`Fuaran.Core.Idl`, `Fuaran.Core.Idl.Grammar`, `Fuaran.Core.Idl.Codegen`, and `Fuaran.Core.Idl.Cli` ship on their own version line starting at `0.49.0` (one minor above `Fuaran-Core`'s last IDL emission `0.48.0`) and depend solely on public `Fuaran.Core.*` packages from `nuget.org`.",
+      "boundary": "Recorded in `docs/decisions/0001-repository-cut.md`, `docs/decisions/0002-constrained-decoding-grammar-and-symbol-binding.md`, and `STABILITY.md`.",
       "evidence": {
         "document": "docs/decisions/0001-repository-cut.md"
       }

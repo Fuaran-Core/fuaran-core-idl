@@ -215,7 +215,7 @@ let private corpusFault (dir: string) : string option =
 /// rather than a build-output-relative path.
 let private vendoredCorpus () : string option =
     Repo.tryRoot ()
-    |> Option.map (fun root -> Path.Combine(root, "tests", "Fuaran.Core.Idl.Tests", "fixtures", "second-domain"))
+    |> Option.map (fun root -> Path.Combine(root, "tests", "Fuaran.Core.Idl.Tests", "Fixtures", "second-domain"))
 
 /// The corpus this run certifies against, with the reason on the failure path —
 /// there is no third outcome in which the legs quietly do nothing.

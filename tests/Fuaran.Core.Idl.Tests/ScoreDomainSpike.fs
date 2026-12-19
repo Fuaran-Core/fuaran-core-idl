@@ -140,7 +140,7 @@ let private isCorpus (dir: string) =
 
 let private vendoredCorpus () : string option =
     Repo.tryRoot ()
-    |> Option.map (fun root -> Path.Combine(root, "tests", "Fuaran.Core.Idl.Tests", "fixtures", "score-domain"))
+    |> Option.map (fun root -> Path.Combine(root, "tests", "Fuaran.Core.Idl.Tests", "Fixtures", "score-domain"))
 
 let private resolveCorpus () : Result<string, string> =
     match Environment.GetEnvironmentVariable "FUARAN_SCORE_SPIKE_CORPUS" with

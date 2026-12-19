@@ -102,6 +102,7 @@
     <Compile Include="IdlContractDiffTests.fs" />
     <Compile Include="IdlContractEmitTests.fs" />
     <Compile Include="IdlCheckedVocabularyTests.fs" />
+    <Compile Include="IdlGrammarTests.fs" />
     <Compile Include="PublicSurfaceTests.fs" />
     <Compile Include="WireSurfaceTests.fs" />
     <Compile Include="CrossAssemblyInliningTests.fs" />
@@ -111,6 +112,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Fuaran.Core.Idl\Fuaran.Core.Idl.fsproj" />
+    <ProjectReference Include="..\..\src\Fuaran.Core.Idl.Grammar\Fuaran.Core.Idl.Grammar.fsproj" />
     <ProjectReference Include="..\..\src\Fuaran.Core.Idl.Codegen\Fuaran.Core.Idl.Codegen.fsproj" />
     <ProjectReference Include="..\..\src\Fuaran.Core.Idl.Cli\Fuaran.Core.Idl.Cli.fsproj" />
   </ItemGroup>

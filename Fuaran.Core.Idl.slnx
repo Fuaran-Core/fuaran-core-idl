@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Fuaran.Core.Idl/Fuaran.Core.Idl.fsproj" />
+    <Project Path="src/Fuaran.Core.Idl.Grammar/Fuaran.Core.Idl.Grammar.fsproj" />
     <Project Path="src/Fuaran.Core.Idl.Codegen/Fuaran.Core.Idl.Codegen.fsproj" />
     <Project Path="src/Fuaran.Core.Idl.Cli/Fuaran.Core.Idl.Cli.fsproj" />
   </Folder>

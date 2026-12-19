@@ -135,7 +135,7 @@ module Files =
 
     open System.IO
 
-    /// `tests/Fuaran.Core.Idl.Tests/fixtures/idl-classify/<name>.json`, resolved from the
+    /// `tests/Fuaran.Core.Idl.Tests/Fixtures/idl-classify/<name>.json`, resolved from the
     /// repository root so the same three files serve the in-process legs and the
     /// command legs.
     let fixtureFiles: (string * Idl) list =
@@ -143,7 +143,7 @@ module Files =
           "after-required-field", Fixtures.requiredFieldAdded
           "after-optional-field", Fixtures.optionalFieldAdded ]
 
-    let fixtureDir = "tests/Fuaran.Core.Idl.Tests/fixtures/idl-classify"
+    let fixtureDir = "tests/Fuaran.Core.Idl.Tests/Fixtures/idl-classify"
 
     let fixturePath (name: string) =
         Snapshots.repoFile (fixtureDir + "/" + name + ".json")

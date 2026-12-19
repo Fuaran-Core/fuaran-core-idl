@@ -1,6 +1,6 @@
 name: publish-packages
 
-# Released distribution channel for Fuaran.Core.Idl, Fuaran.Core.Idl.Codegen, and Fuaran.Core.Idl.Cli:
+# Released distribution channel for Fuaran.Core.Idl, Fuaran.Core.Idl.Grammar, Fuaran.Core.Idl.Codegen, and Fuaran.Core.Idl.Cli:
 # public nuget.org via Trusted Publishing (OIDC). Before pushing the first v* tag, register the
 # nuget.org Trusted Publishing policy for Fuaran-Core/fuaran-core-idl under publish-packages.yml.
 
@@ -126,7 +126,7 @@ jobs:
           FUARAN_CORE_CORPUS_DIR: ${{ github.workspace }}/wire-format-fixtures
         run: ./verify.ps1 -Configuration Release -SkipProofs
 
-      - name: Pack what was verified (all three packable src projects, --no-build)
+      - name: Pack what was verified (all four packable src projects, --no-build)
         run: dotnet pack Fuaran.Core.Idl.slnx -c Release --no-build -o "${{ runner.temp }}/nupkgs" --nologo -m:1 -nr:false -p:UseSharedCompilation=false
 
       - name: NuGet login (OIDC -> temp API key)

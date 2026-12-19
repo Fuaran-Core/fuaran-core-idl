@@ -17,12 +17,15 @@ let tests =
     testList
         "Package"
         [ test
-              "packable roster equals Fuaran.Core.Idl, Fuaran.Core.Idl.Codegen, and Fuaran.Core.Idl.Cli, and probe-registry agrees" {
+              "packable roster equals Fuaran.Core.Idl, Fuaran.Core.Idl.Grammar, Fuaran.Core.Idl.Codegen, and Fuaran.Core.Idl.Cli, and probe-registry agrees" {
               let root = Snapshots.repoFile ""
               let roster = Roster.derive root |> List.map _.PackageId
 
               let expected =
-                  [ "Fuaran.Core.Idl"; "Fuaran.Core.Idl.Cli"; "Fuaran.Core.Idl.Codegen" ]
+                  [ "Fuaran.Core.Idl"
+                    "Fuaran.Core.Idl.Cli"
+                    "Fuaran.Core.Idl.Codegen"
+                    "Fuaran.Core.Idl.Grammar" ]
 
               Expect.equal roster expected "derived packable roster"
 
@@ -47,7 +50,7 @@ let tests =
           }
 
           test
-              "packed nupkg and snupkg artefacts carry XML docs, forward-slash fable/ sources on Idl only, and public dependencies only" {
+              "packed nupkg and snupkg artefacts carry XML docs, forward-slash fable/ sources on Idl and Grammar only, and public dependencies only" {
               let root = Snapshots.repoFile ""
               let version = standingVersion root
               let packDir = Path.Combine(root, "artifacts", "pack")
@@ -61,9 +64,14 @@ let tests =
                         "Fuaran.Core.Wire"
                         "Fuaran.Core.Function"
                         "Fuaran.Core.Idl"
+                        "Fuaran.Core.Idl.Grammar"
                         "Fuaran.Core.Idl.Codegen" ]
 
-              for pkg in [ "Fuaran.Core.Idl"; "Fuaran.Core.Idl.Codegen"; "Fuaran.Core.Idl.Cli" ] do
+              for pkg in
+                  [ "Fuaran.Core.Idl"
+                    "Fuaran.Core.Idl.Grammar"
+                    "Fuaran.Core.Idl.Codegen"
+                    "Fuaran.Core.Idl.Cli" ] do
                   let nupkg = Path.Combine(packDir, sprintf "%s.%s.nupkg" pkg version)
                   let snupkg = Path.Combine(packDir, sprintf "%s.%s.snupkg" pkg version)
                   Expect.isTrue (File.Exists nupkg) (sprintf "%s exists" nupkg)
@@ -95,6 +103,14 @@ let tests =
                       Expect.isTrue
                           (fableEntries |> List.contains "fable/Idl.fs")
                           "Fuaran.Core.Idl packs fable/Idl.fs with forward slash"
+                  elif pkg = "Fuaran.Core.Idl.Grammar" then
+                      Expect.isTrue
+                          (fableEntries |> List.contains "fable/Fuaran.Core.Idl.Grammar.fsproj")
+                          "Fuaran.Core.Idl.Grammar packs fable/Fuaran.Core.Idl.Grammar.fsproj with forward slash"
+
+                      Expect.isTrue
+                          (fableEntries |> List.contains "fable/Grammar.fs")
+                          "Fuaran.Core.Idl.Grammar packs fable/Grammar.fs with forward slash"
                   else
                       Expect.isEmpty fableEntries (sprintf "%s is .NET-only and packs no fable/ source files" pkg)
 

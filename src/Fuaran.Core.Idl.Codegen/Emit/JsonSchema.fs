@@ -261,8 +261,9 @@ module internal JsonSchema =
     /// its declared value (D129: the calls across the assembly boundary, kept out of an inlinable body).
     [<System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)>]
     let private synthesisedAt (idl: Idl) (u: IdlUnion) (name: string) (v: IdlValue) =
-        WireForm.synthesisedField u name
-        |> Option.map (fun g -> g.Type, Encode.valueJson idl g.Type v)
+        match WireForm.synthesisedField u name with
+        | None -> None
+        | Some g -> Some(g.Type, Encode.valueJson idl g.Type v)
 
     /// Revision 749 — per presence-keyed slot of an object (an inline record's included), the reading the
     /// interpreter makes ([[WireForm.pickKeyed]]): a case's key is EXPLAINED when another present case

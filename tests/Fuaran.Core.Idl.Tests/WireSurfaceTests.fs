@@ -217,7 +217,9 @@ let internal roots: WireRoot list =
           Fuaran.Core.Idl.SupportArtifact.render ]
 
 let internal notWire: (string * string) list =
-    [ "Fuaran.Core.Idl.Cli", "a command-line host over Fuaran.Core.Idl; it emits through it" ]
+    [ "Fuaran.Core.Idl.Cli", "a command-line host over Fuaran.Core.Idl; it emits through it"
+      "Fuaran.Core.Idl.Grammar",
+      "compiles CheckedIdl + SymbolTable into target constrained-decoding grammars (strict JSON Schema, GBNF, XGrammar, LLGuidance); defines no Fuaran wire artifact of its own" ]
 
 let internal documentsOf (r: WireRoot) : (string * string) list =
     match r with

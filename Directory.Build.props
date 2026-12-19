@@ -12,6 +12,7 @@
     <WarningsAsErrors Condition="'$(MSBuildProjectName)' != 'Custard'">$(WarningsAsErrors);FS0025;FS0049;FS0026</WarningsAsErrors>
     <WarnOn>3390;$(WarnOn)</WarnOn>
     <LangVersion>latest</LangVersion>
+    <Tailcalls>true</Tailcalls>
     <!-- Next minor above Fuaran-Core's last IDL emission (0.48.0), so package version floors never move backwards. -->
     <Version>0.49.0</Version>
     <Authors>Andrew J. Willshire</Authors>

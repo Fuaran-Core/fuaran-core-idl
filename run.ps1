@@ -44,6 +44,7 @@ function Stop-OnFailure([string] $Name) {
 
 $packages = @(
     'Fuaran.Core.Idl',
+    'Fuaran.Core.Idl.Grammar',
     'Fuaran.Core.Idl.Codegen',
     'Fuaran.Core.Idl.Cli'
 )

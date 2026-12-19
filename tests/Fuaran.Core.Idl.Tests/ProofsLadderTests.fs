@@ -51,6 +51,15 @@ let private casesOf (family: string) : string list option =
         Some
             [ "every committed proofs/<M>.fst and <M>Proofs.fst IS a fresh generation from its certification vocabulary" ]
     | "Proofs.Ladder" -> Some(agreesName :: goRedNames)
+    | "Grammar.Conformance" ->
+        Some
+            [ "depth bounds outside 1..24 and uninhabited infinite cycles fail closed"
+              "recursive sum and record types enforce exact depth caps D in {1, 4, 24}"
+              "runtime symbol-table binding narrows fields, enums, unions, and kinds and prunes or refuses empty symbol sets"
+              "canonical field-order enforcement under KeyOrder.Sorted and KeyOrder.Declared"
+              "negative rejection of malformed numbers, lone surrogates, trailing tokens, and unknown $type tags"
+              "Core, Program, and domain certification vocabularies emit valid GBNF, XGrammar, LLGuidance, and strict JSON Schema and accept sampled canonical nodes"
+              "Fable 5 + Node 22 differential: Fuaran.Core.Idl.Grammar transpiles cleanly and agrees byte-for-byte with .NET 10" ]
     | _ -> None
 
 let check (root: string) (ladderText: string) : string list =

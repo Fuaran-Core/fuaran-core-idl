@@ -1282,8 +1282,9 @@ module internal Decl =
     /// `None` where it reads them all.
     [<System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)>]
     let private foldUnread (idl: Idl) (t: IdlType) : (string * bool) option =
-        Instantiations.unread Instantiations.folded idl [ t ]
-        |> Option.map (fun why -> why, (why = Instantiations.exceeds || why = Instantiations.oversized))
+        match Instantiations.unread Instantiations.folded idl [ t ] with
+        | None -> None
+        | Some why -> Some(why, (why = Instantiations.exceeds || why = Instantiations.oversized))
 
     /// Whether a value of type `t` holds a value of the union `u` where a fold over `u` descends
     /// (a list, an option, a map, a record), given the record instantiations that hold one.
